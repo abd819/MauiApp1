@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:MauiApp1.ViewModels"
+             x:Class="MauiApp1.Views.EditProfilePage"
+             Title="تعديل الملف الشخصي"
+             BackgroundColor="#0A0A0A">
+
+
+
+    <Grid RowDefinitions="Auto,*,Auto">
+        <!-- Header -->
+        <Grid Grid.Row="0" Padding="15,10" BackgroundColor="#1A1A1A" ColumnDefinitions="Auto,*,Auto">
+            <Button Grid.Column="0" Text="إلغاء" BackgroundColor="Transparent" TextColor="#888"
+                    Command="{Binding CancelCommand}" />
+            <Label Grid.Column="1" Text="تعديل الملف" FontSize="18" FontAttributes="Bold"
+                   TextColor="White" HorizontalOptions="Center" VerticalOptions="Center" />
+            <Button Grid.Column="2" Text="حفظ" BackgroundColor="Transparent" TextColor="#6C5CE7"
+                    Command="{Binding SaveCommand}" IsEnabled="{Binding CanSave}" />
+        </Grid>
+
+        <!-- Content -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20" Spacing="20">
+                <!-- Avatar Section -->
+                <VerticalStackLayout HorizontalOptions="Center" Spacing="10">
+                    <Frame CornerRadius="60" Padding="0" HeightRequest="120" WidthRequest="120"
+                           BackgroundColor="#333" BorderColor="#6C5CE7" HasShadow="False"
+                           HorizontalOptions="Center">
+                        <Image Source="{Binding AvatarUrl}" Aspect="AspectFill" />
+                    </Frame>
+                    <Button Text="تغيير الصورة" BackgroundColor="Transparent" TextColor="#6C5CE7"
+                            FontSize="14" Command="{Binding ChangeAvatarCommand}" />
+                </VerticalStackLayout>
+
+                <!-- Form Fields -->
+                <Frame BackgroundColor="#1A1A1A" CornerRadius="12" Padding="15" BorderColor="Transparent">
+                    <VerticalStackLayout Spacing="15">
+                        <!-- Display Name -->
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="الاسم الكامل" FontSize="13" TextColor="#888" />
+                            <Frame BackgroundColor="#252525" CornerRadius="8" Padding="12,8" BorderColor="Transparent">
+                                <Entry Text="{Binding DisplayName}" Placeholder="أدخل اسمك"
+                                       PlaceholderColor="#666" TextColor="White" FontSize="15" />
+                            </Frame>
+                        </VerticalStackLayout>
+
+                        <!-- Username -->
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="اسم المستخدم" FontSize="13" TextColor="#888" />
+                            <Frame BackgroundColor="#252525" CornerRadius="8" Padding="12,8" BorderColor="Transparent">
+                                <Grid ColumnDefinitions="Auto,*">
+                                    <Label Grid.Column="0" Text="@" TextColor="#666" FontSize="15"
+                                           VerticalOptions="Center" Margin="0,0,5,0" />
+                                    <Entry Grid.Column="1" Text="{Binding Username}" Placeholder="username"
+                                           PlaceholderColor="#666" TextColor="White" FontSize="15" />
+                                </Grid>
+                            </Frame>
+                            <Label Text="سيظهر في @ahmed_m" FontSize="11" TextColor="#666" />
+                        </VerticalStackLayout>
+
+                        <!-- Bio -->
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="النبذة التعريفية" FontSize="13" TextColor="#888" />
+                            <Frame BackgroundColor="#252525" CornerRadius="8" Padding="12,8" BorderColor="Transparent">
+                                <Editor Text="{Binding Bio}" Placeholder="اكتب نبذة عنك..."
+                                        PlaceholderColor="#666" TextColor="White" FontSize="15"
+                                        HeightRequest="100" AutoSize="TextChanges" />
+                            </Frame>
+                            <Label Text="150 حرف كحد أقصى" FontSize="11" TextColor="#666" />
+                        </VerticalStackLayout>
+
+                        <!-- Academic Year -->
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="السنة الدراسية" FontSize="13" TextColor="#888" />
+                            <Frame BackgroundColor="#252525" CornerRadius="8" Padding="5" BorderColor="Transparent">
+                                <Picker ItemsSource="{Binding AcademicYears}"
+                                        SelectedItem="{Binding SelectedYear}"
+                                        TextColor="White" FontSize="15"
+                                        Title="اختر السنة الدراسية" TitleColor="#666" />
+                            </Frame>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Additional Options -->
+                <Frame BackgroundColor="#1A1A1A" CornerRadius="12" Padding="15" BorderColor="Transparent">
+                    <VerticalStackLayout Spacing="15">
+                        <Label Text="خيارات إضافية" FontSize="14" FontAttributes="Bold" TextColor="White" />
+
+                        <Grid ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                <Label Text="إظهار السنة الدراسية" FontSize="14" TextColor="White" />
+                                <Label Text="عرض السنة الدراسية في ملفك الشخصي" FontSize="12" TextColor="#888" />
+                            </VerticalStackLayout>
+                            <Switch Grid.Column="1" IsToggled="True" OnColor="#6C5CE7" />
+                        </Grid>
+
+                        <BoxView HeightRequest="1" BackgroundColor="#333" />
+
+                        <Grid ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                <Label Text="السماح بالمتابعة" FontSize="14" TextColor="White" />
+                                <Label Text="السماح للآخرين بمتابعتك" FontSize="12" TextColor="#888" />
+                            </VerticalStackLayout>
+                            <Switch Grid.Column="1" IsToggled="True" OnColor="#6C5CE7" />
+                        </Grid>
+
+                        <BoxView HeightRequest="1" BackgroundColor="#333" />
+
+                        <Grid ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                <Label Text="إشعارات البريد" FontSize="14" TextColor="White" />
+                                <Label Text="استلام إشعارات عبر البريد الإلكتروني" FontSize="12" TextColor="#888" />
+                            </VerticalStackLayout>
+                            <Switch Grid.Column="1" IsToggled="False" OnColor="#6C5CE7" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Frame>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Saving Overlay -->
+        <Grid Grid.RowSpan="3" BackgroundColor="#80000000" IsVisible="{Binding IsSaving}">
+            <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="15">
+                <ActivityIndicator IsRunning="True" Color="#6C5CE7" />
+                <Label Text="جاري الحفظ..." TextColor="White" FontSize="16" />
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
+</ContentPage>

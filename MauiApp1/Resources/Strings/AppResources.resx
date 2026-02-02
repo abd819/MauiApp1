@@ -1,0 +1,436 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- App General -->
+  <data name="AppName" xml:space="preserve">
+    <value>DEWIN</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="Loading" xml:space="preserve">
+    <value>Loading...</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="Success" xml:space="preserve">
+    <value>Success</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>No</value>
+  </data>
+
+  <!-- Navigation Tabs -->
+  <data name="TabHome" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="TabTeachers" xml:space="preserve">
+    <value>Teachers</value>
+  </data>
+  <data name="TabSubjects" xml:space="preserve">
+    <value>Subjects</value>
+  </data>
+  <data name="TabResources" xml:space="preserve">
+    <value>Resources</value>
+  </data>
+  <data name="TabProfile" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+
+  <!-- Feed Page -->
+  <data name="FeedTitle" xml:space="preserve">
+    <value>Feed</value>
+  </data>
+  <data name="NewPost" xml:space="preserve">
+    <value>New Post</value>
+  </data>
+  <data name="NoPosts" xml:space="preserve">
+    <value>No posts yet</value>
+  </data>
+  <data name="BeFirstToPost" xml:space="preserve">
+    <value>Be the first to share your experience!</value>
+  </data>
+  <data name="AllCategories" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="CategoryTeachers" xml:space="preserve">
+    <value>Teachers</value>
+  </data>
+  <data name="CategorySubjects" xml:space="preserve">
+    <value>Subjects</value>
+  </data>
+  <data name="CategoryExams" xml:space="preserve">
+    <value>Exams</value>
+  </data>
+  <data name="CategoryTips" xml:space="preserve">
+    <value>Tips</value>
+  </data>
+  <data name="Reactions" xml:space="preserve">
+    <value>reactions</value>
+  </data>
+  <data name="Comments" xml:space="preserve">
+    <value>comments</value>
+  </data>
+
+  <!-- Create Post -->
+  <data name="CreatePostTitle" xml:space="preserve">
+    <value>New Post</value>
+  </data>
+  <data name="PostTitleLabel" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="PostContentLabel" xml:space="preserve">
+    <value>Content</value>
+  </data>
+  <data name="PostAnonymously" xml:space="preserve">
+    <value>Post anonymously</value>
+  </data>
+  <data name="AnonymousHint" xml:space="preserve">
+    <value>Your name won't appear on the post</value>
+  </data>
+  <data name="Publish" xml:space="preserve">
+    <value>Publish</value>
+  </data>
+
+  <!-- Teachers -->
+  <data name="TeachersTitle" xml:space="preserve">
+    <value>Teachers</value>
+  </data>
+  <data name="SearchTeachers" xml:space="preserve">
+    <value>Search teachers...</value>
+  </data>
+  <data name="NoTeachers" xml:space="preserve">
+    <value>No teachers found</value>
+  </data>
+  <data name="RateTeacher" xml:space="preserve">
+    <value>Rate Teacher</value>
+  </data>
+  <data name="TeachingQuality" xml:space="preserve">
+    <value>Teaching Quality</value>
+  </data>
+  <data name="Accessibility" xml:space="preserve">
+    <value>Accessibility</value>
+  </data>
+  <data name="GradingFairness" xml:space="preserve">
+    <value>Grading Fairness</value>
+  </data>
+  <data name="WriteReview" xml:space="preserve">
+    <value>Write a review (optional)</value>
+  </data>
+  <data name="SubmitRating" xml:space="preserve">
+    <value>Submit Rating</value>
+  </data>
+  <data name="Ratings" xml:space="preserve">
+    <value>ratings</value>
+  </data>
+
+  <!-- Subjects -->
+  <data name="SubjectsTitle" xml:space="preserve">
+    <value>Subjects</value>
+  </data>
+  <data name="SearchSubjects" xml:space="preserve">
+    <value>Search subjects...</value>
+  </data>
+  <data name="NoSubjects" xml:space="preserve">
+    <value>No subjects found</value>
+  </data>
+  <data name="Credits" xml:space="preserve">
+    <value>credits</value>
+  </data>
+  <data name="Difficulty" xml:space="preserve">
+    <value>Difficulty</value>
+  </data>
+  <data name="DifficultyEasy" xml:space="preserve">
+    <value>Easy</value>
+  </data>
+  <data name="DifficultyMedium" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="DifficultyHard" xml:space="preserve">
+    <value>Hard</value>
+  </data>
+  <data name="DifficultyVeryHard" xml:space="preserve">
+    <value>Very Hard</value>
+  </data>
+
+  <!-- Resources -->
+  <data name="ResourcesTitle" xml:space="preserve">
+    <value>Resources</value>
+  </data>
+  <data name="SearchResources" xml:space="preserve">
+    <value>Search resources...</value>
+  </data>
+  <data name="NoResources" xml:space="preserve">
+    <value>No resources found</value>
+  </data>
+  <data name="UploadResource" xml:space="preserve">
+    <value>Upload Resource</value>
+  </data>
+  <data name="ResourceTypeLesson" xml:space="preserve">
+    <value>Lesson</value>
+  </data>
+  <data name="ResourceTypeExam" xml:space="preserve">
+    <value>Exam</value>
+  </data>
+  <data name="ResourceTypeSummary" xml:space="preserve">
+    <value>Summary</value>
+  </data>
+  <data name="ResourceTypeExercise" xml:space="preserve">
+    <value>Exercise</value>
+  </data>
+  <data name="ResourceTypeProject" xml:space="preserve">
+    <value>Project</value>
+  </data>
+  <data name="ResourceTypeOther" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="Downloads" xml:space="preserve">
+    <value>downloads</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="SelectFile" xml:space="preserve">
+    <value>Select File</value>
+  </data>
+
+  <!-- Profile -->
+  <data name="ProfileTitle" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="EditProfile" xml:space="preserve">
+    <value>Edit Profile</value>
+  </data>
+  <data name="Posts" xml:space="preserve">
+    <value>Posts</value>
+  </data>
+  <data name="Followers" xml:space="preserve">
+    <value>Followers</value>
+  </data>
+  <data name="Following" xml:space="preserve">
+    <value>Following</value>
+  </data>
+  <data name="Saved" xml:space="preserve">
+    <value>Saved</value>
+  </data>
+  <data name="Liked" xml:space="preserve">
+    <value>Liked</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>Logout</value>
+  </data>
+  <data name="LogoutConfirm" xml:space="preserve">
+    <value>Are you sure you want to logout?</value>
+  </data>
+  <data name="ChangeUniversity" xml:space="preserve">
+    <value>Change University</value>
+  </data>
+  <data name="NotificationSettings" xml:space="preserve">
+    <value>Notification Settings</value>
+  </data>
+  <data name="DarkMode" xml:space="preserve">
+    <value>Dark Mode</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="AboutApp" xml:space="preserve">
+    <value>About App</value>
+  </data>
+
+  <!-- Edit Profile -->
+  <data name="FullName" xml:space="preserve">
+    <value>Full Name</value>
+  </data>
+  <data name="Username" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="Bio" xml:space="preserve">
+    <value>Bio</value>
+  </data>
+  <data name="AcademicYear" xml:space="preserve">
+    <value>Academic Year</value>
+  </data>
+  <data name="ChangePhoto" xml:space="preserve">
+    <value>Change Photo</value>
+  </data>
+
+  <!-- Auth -->
+  <data name="Login" xml:space="preserve">
+    <value>Login</value>
+  </data>
+  <data name="Register" xml:space="preserve">
+    <value>Register</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="ConfirmPassword" xml:space="preserve">
+    <value>Confirm Password</value>
+  </data>
+  <data name="ForgotPassword" xml:space="preserve">
+    <value>Forgot Password?</value>
+  </data>
+  <data name="NoAccount" xml:space="preserve">
+    <value>Don't have an account?</value>
+  </data>
+  <data name="HasAccount" xml:space="preserve">
+    <value>Already have an account?</value>
+  </data>
+
+  <!-- Notifications -->
+  <data name="NotificationsTitle" xml:space="preserve">
+    <value>Notifications</value>
+  </data>
+  <data name="NoNotifications" xml:space="preserve">
+    <value>No notifications</value>
+  </data>
+  <data name="MarkAllRead" xml:space="preserve">
+    <value>Mark all as read</value>
+  </data>
+
+  <!-- Search -->
+  <data name="SearchTitle" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="SearchPlaceholder" xml:space="preserve">
+    <value>Search posts, teachers, subjects...</value>
+  </data>
+  <data name="NoResults" xml:space="preserve">
+    <value>No results found</value>
+  </data>
+  <data name="Users" xml:space="preserve">
+    <value>Users</value>
+  </data>
+
+  <!-- Institution -->
+  <data name="SelectUniversity" xml:space="preserve">
+    <value>Select Your University</value>
+  </data>
+  <data name="SearchUniversity" xml:space="preserve">
+    <value>Search university...</value>
+  </data>
+  <data name="Students" xml:space="preserve">
+    <value>students</value>
+  </data>
+
+  <!-- Roles -->
+  <data name="RoleStudent" xml:space="preserve">
+    <value>Student</value>
+  </data>
+  <data name="RoleTeacher" xml:space="preserve">
+    <value>Teacher</value>
+  </data>
+  <data name="RoleAdmin" xml:space="preserve">
+    <value>Admin</value>
+  </data>
+  <data name="RoleModerator" xml:space="preserve">
+    <value>Moderator</value>
+  </data>
+
+  <!-- Year -->
+  <data name="Year1" xml:space="preserve">
+    <value>1st Year</value>
+  </data>
+  <data name="Year2" xml:space="preserve">
+    <value>2nd Year</value>
+  </data>
+  <data name="Year3" xml:space="preserve">
+    <value>3rd Year</value>
+  </data>
+  <data name="Year4" xml:space="preserve">
+    <value>4th Year</value>
+  </data>
+  <data name="Year5" xml:space="preserve">
+    <value>5th Year</value>
+  </data>
+
+  <!-- Semesters -->
+  <data name="Semester1" xml:space="preserve">
+    <value>1st Semester</value>
+  </data>
+  <data name="Semester2" xml:space="preserve">
+    <value>2nd Semester</value>
+  </data>
+  <data name="BothSemesters" xml:space="preserve">
+    <value>Both Semesters</value>
+  </data>
+  <data name="SummerSemester" xml:space="preserve">
+    <value>Summer Semester</value>
+  </data>
+
+  <!-- Language Names -->
+  <data name="LanguageArabic" xml:space="preserve">
+    <value>Arabic</value>
+  </data>
+  <data name="LanguageFrench" xml:space="preserve">
+    <value>French</value>
+  </data>
+  <data name="LanguageEnglish" xml:space="preserve">
+    <value>English</value>
+  </data>
+</root>

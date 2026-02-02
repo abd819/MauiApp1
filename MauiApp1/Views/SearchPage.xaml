@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:MauiApp1.ViewModels"
+             x:Class="MauiApp1.Views.SearchPage"
+             Title="البحث"
+             BackgroundColor="#0A0A0A">
+
+
+
+    <Grid RowDefinitions="Auto,Auto,*">
+        <!-- Search Header -->
+        <Grid Grid.Row="0" Padding="15,10" BackgroundColor="#1A1A1A" ColumnDefinitions="Auto,*,Auto">
+            <Button Grid.Column="0" Text="←" FontSize="24" BackgroundColor="Transparent"
+                    TextColor="White" Padding="0" WidthRequest="40"
+                    Command="{Binding BackCommand}" />
+
+            <Frame Grid.Column="1" CornerRadius="10" Padding="5" Margin="10,0"
+                   BackgroundColor="#252525" BorderColor="Transparent">
+                <Grid ColumnDefinitions="Auto,*">
+                    <Label Grid.Column="0" Text="🔍" FontSize="16" TextColor="#888"
+                           VerticalOptions="Center" Margin="8,0" />
+                    <Entry Grid.Column="1" Text="{Binding SearchText}"
+                           Placeholder="ابحث عن منشورات، أساتذة، مواد..."
+                           PlaceholderColor="#666" TextColor="White" FontSize="14"
+                           ReturnType="Search" ReturnCommand="{Binding SearchCommand}" />
+                </Grid>
+            </Frame>
+
+            <Button Grid.Column="2" Text="بحث" BackgroundColor="#6C5CE7" TextColor="White"
+                    CornerRadius="8" Padding="15,8" FontSize="14"
+                    Command="{Binding SearchCommand}" IsEnabled="{Binding CanSearch}" />
+        </Grid>
+
+        <!-- Filter Tabs -->
+        <ScrollView Grid.Row="1" Orientation="Horizontal" HorizontalScrollBarVisibility="Never"
+                    BackgroundColor="#1A1A1A">
+            <HorizontalStackLayout Padding="10,5" Spacing="5">
+                <Button Text="الكل" BackgroundColor="Transparent" TextColor="{Binding AllTabColor}"
+                        FontSize="13" Padding="12,5"
+                        Command="{Binding SelectTabCommand}" CommandParameter="0" />
+                <Button Text="المنشورات" BackgroundColor="Transparent" TextColor="{Binding PostsTabColor}"
+                        FontSize="13" Padding="12,5"
+                        Command="{Binding SelectTabCommand}" CommandParameter="1" />
+                <Button Text="الأساتذة" BackgroundColor="Transparent" TextColor="{Binding TeachersTabColor}"
+                        FontSize="13" Padding="12,5"
+                        Command="{Binding SelectTabCommand}" CommandParameter="2" />
+                <Button Text="المواد" BackgroundColor="Transparent" TextColor="{Binding SubjectsTabColor}"
+                        FontSize="13" Padding="12,5"
+                        Command="{Binding SelectTabCommand}" CommandParameter="3" />
+                <Button Text="الملفات" BackgroundColor="Transparent" TextColor="{Binding ResourcesTabColor}"
+                        FontSize="13" Padding="12,5"
+                        Command="{Binding SelectTabCommand}" CommandParameter="4" />
+                <Button Text="المستخدمين" BackgroundColor="Transparent" TextColor="{Binding UsersTabColor}"
+                        FontSize="13" Padding="12,5"
+                        Command="{Binding SelectTabCommand}" CommandParameter="5" />
+            </HorizontalStackLayout>
+        </ScrollView>
+
+        <!-- Results -->
+        <ScrollView Grid.Row="2">
+            <VerticalStackLayout Padding="15" Spacing="15">
+                <!-- Initial State -->
+                <VerticalStackLayout IsVisible="{Binding HasSearched, Converter={StaticResource InverseBoolConverter}}"
+                                     VerticalOptions="Center" HorizontalOptions="Center"
+                                     Spacing="10" Padding="40">
+                    <Label Text="🔍" FontSize="64" HorizontalOptions="Center" />
+                    <Label Text="ابحث عن أي شيء" FontSize="18" TextColor="#888"
+                           HorizontalOptions="Center" />
+                    <Label Text="ابحث عن منشورات، أساتذة، مواد دراسية، ملفات، أو مستخدمين"
+                           FontSize="13" TextColor="#666" HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+
+                <!-- No Results -->
+                <VerticalStackLayout IsVisible="{Binding HasResults, Converter={StaticResource InverseBoolConverter}}"
+                                     VerticalOptions="Center" HorizontalOptions="Center"
+                                     Spacing="10" Padding="40">
+                    <Label Text="😕" FontSize="64" HorizontalOptions="Center"
+                           IsVisible="{Binding HasSearched}" />
+                    <Label Text="لا توجد نتائج" FontSize="18" TextColor="#888"
+                           HorizontalOptions="Center" IsVisible="{Binding HasSearched}" />
+                    <Label Text="جرب البحث بكلمات مختلفة"
+                           FontSize="13" TextColor="#666" HorizontalOptions="Center"
+                           IsVisible="{Binding HasSearched}" />
+                </VerticalStackLayout>
+
+                <!-- Posts Results -->
+                <VerticalStackLayout IsVisible="{Binding ShowPosts}" Spacing="10">
+                    <Label Text="📝 المنشورات" FontSize="16" FontAttributes="Bold" TextColor="White"
+                           IsVisible="{Binding Posts.Count, Converter={StaticResource IntToBoolConverter}}" />
+                    <CollectionView ItemsSource="{Binding Posts}">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Frame Margin="0,5" CornerRadius="10" Padding="12"
+                                       BackgroundColor="#1A1A1A" BorderColor="Transparent">
+                                    <Frame.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:SearchViewModel}}, Path=OpenPostCommand}"
+                                            CommandParameter="{Binding .}" />
+                                    </Frame.GestureRecognizers>
+                                    <VerticalStackLayout Spacing="5">
+                                        <Label Text="{Binding Title}" FontSize="14" FontAttributes="Bold"
+                                               TextColor="White" LineBreakMode="TailTruncation" />
+                                        <Label Text="{Binding Content}" FontSize="12" TextColor="#AAA"
+                                               LineBreakMode="TailTruncation" MaxLines="2" />
+                                        <Label Text="{Binding TimeAgo}" FontSize="11" TextColor="#666" />
+                                    </VerticalStackLayout>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+
+                <!-- Teachers Results -->
+                <VerticalStackLayout IsVisible="{Binding ShowTeachers}" Spacing="10">
+                    <Label Text="👨‍🏫 الأساتذة" FontSize="16" FontAttributes="Bold" TextColor="White"
+                           IsVisible="{Binding Teachers.Count, Converter={StaticResource IntToBoolConverter}}" />
+                    <CollectionView ItemsSource="{Binding Teachers}">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Frame Margin="0,5" CornerRadius="10" Padding="12"
+                                       BackgroundColor="#1A1A1A" BorderColor="Transparent">
+                                    <Frame.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:SearchViewModel}}, Path=OpenTeacherCommand}"
+                                            CommandParameter="{Binding .}" />
+                                    </Frame.GestureRecognizers>
+                                    <Grid ColumnDefinitions="50,*">
+                                        <Frame Grid.Column="0" CornerRadius="25" Padding="0"
+                                               HeightRequest="50" WidthRequest="50"
+                                               BackgroundColor="#333" BorderColor="Transparent">
+                                            <Label Text="👨‍🏫" FontSize="24"
+                                                   HorizontalOptions="Center" VerticalOptions="Center" />
+                                        </Frame>
+                                        <VerticalStackLayout Grid.Column="1" Margin="10,0,0,0" Spacing="3">
+                                            <Label Text="{Binding FullName}" FontSize="14" FontAttributes="Bold"
+                                                   TextColor="White" />
+                                            <Label Text="{Binding Department}" FontSize="12" TextColor="#888" />
+                                            <Label Text="{Binding AverageRating, StringFormat='⭐ {0:F1}'}"
+                                                   FontSize="12" TextColor="#FFD700" />
+                                        </VerticalStackLayout>
+                                    </Grid>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+
+                <!-- Subjects Results -->
+                <VerticalStackLayout IsVisible="{Binding ShowSubjects}" Spacing="10">
+                    <Label Text="📚 المواد" FontSize="16" FontAttributes="Bold" TextColor="White"
+                           IsVisible="{Binding Subjects.Count, Converter={StaticResource IntToBoolConverter}}" />
+                    <CollectionView ItemsSource="{Binding Subjects}">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Frame Margin="0,5" CornerRadius="10" Padding="12"
+                                       BackgroundColor="#1A1A1A" BorderColor="Transparent">
+                                    <Frame.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:SearchViewModel}}, Path=OpenSubjectCommand}"
+                                            CommandParameter="{Binding .}" />
+                                    </Frame.GestureRecognizers>
+                                    <HorizontalStackLayout Spacing="10">
+                                        <Frame CornerRadius="8" Padding="10" BackgroundColor="#333"
+                                               BorderColor="Transparent">
+                                            <Label Text="📚" FontSize="20" />
+                                        </Frame>
+                                        <VerticalStackLayout Spacing="3">
+                                            <Label Text="{Binding Name}" FontSize="14" FontAttributes="Bold"
+                                                   TextColor="White" />
+                                            <Label Text="{Binding Code}" FontSize="12" TextColor="#6C5CE7" />
+                                            <Label Text="{Binding Semester}" FontSize="11" TextColor="#888" />
+                                        </VerticalStackLayout>
+                                    </HorizontalStackLayout>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+
+                <!-- Resources Results -->
+                <VerticalStackLayout IsVisible="{Binding ShowResources}" Spacing="10">
+                    <Label Text="📁 الملفات" FontSize="16" FontAttributes="Bold" TextColor="White"
+                           IsVisible="{Binding Resources.Count, Converter={StaticResource IntToBoolConverter}}" />
+                    <CollectionView ItemsSource="{Binding Resources}">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Frame Margin="0,5" CornerRadius="10" Padding="12"
+                                       BackgroundColor="#1A1A1A" BorderColor="Transparent">
+                                    <Frame.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:SearchViewModel}}, Path=OpenResourceCommand}"
+                                            CommandParameter="{Binding .}" />
+                                    </Frame.GestureRecognizers>
+                                    <HorizontalStackLayout Spacing="10">
+                                        <Frame CornerRadius="8" Padding="10" BackgroundColor="#333"
+                                               BorderColor="Transparent">
+                                            <Label Text="{Binding FileIcon}" FontSize="20" />
+                                        </Frame>
+                                        <VerticalStackLayout Spacing="3">
+                                            <Label Text="{Binding Title}" FontSize="14" FontAttributes="Bold"
+                                                   TextColor="White" />
+                                            <Label Text="{Binding ResourceTypeDisplay}" FontSize="12"
+                                                   TextColor="#6C5CE7" />
+                                        </VerticalStackLayout>
+                                    </HorizontalStackLayout>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+
+                <!-- Users Results -->
+                <VerticalStackLayout IsVisible="{Binding ShowUsers}" Spacing="10">
+                    <Label Text="👥 المستخدمين" FontSize="16" FontAttributes="Bold" TextColor="White"
+                           IsVisible="{Binding Users.Count, Converter={StaticResource IntToBoolConverter}}" />
+                    <CollectionView ItemsSource="{Binding Users}">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Frame Margin="0,5" CornerRadius="10" Padding="12"
+                                       BackgroundColor="#1A1A1A" BorderColor="Transparent">
+                                    <Frame.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:SearchViewModel}}, Path=OpenUserCommand}"
+                                            CommandParameter="{Binding .}" />
+                                    </Frame.GestureRecognizers>
+                                    <Grid ColumnDefinitions="50,*,Auto">
+                                        <Frame Grid.Column="0" CornerRadius="25" Padding="0"
+                                               HeightRequest="50" WidthRequest="50"
+                                               BackgroundColor="#333" BorderColor="Transparent">
+                                            <Label Text="👤" FontSize="24"
+                                                   HorizontalOptions="Center" VerticalOptions="Center" />
+                                        </Frame>
+                                        <VerticalStackLayout Grid.Column="1" Margin="10,0,0,0" Spacing="3">
+                                            <Label Text="{Binding DisplayName}" FontSize="14" FontAttributes="Bold"
+                                                   TextColor="White" />
+                                            <Label Text="{Binding Username, StringFormat='@{0}'}"
+                                                   FontSize="12" TextColor="#888" />
+                                            <Label Text="{Binding AcademicYear}" FontSize="11" TextColor="#6C5CE7" />
+                                        </VerticalStackLayout>
+                                        <Button Grid.Column="2" Text="متابعة" BackgroundColor="#6C5CE7"
+                                                TextColor="White" CornerRadius="15" FontSize="12"
+                                                Padding="12,5" VerticalOptions="Center" />
+                                    </Grid>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Loading -->
+        <ActivityIndicator Grid.Row="2" IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"
+                           Color="#6C5CE7" VerticalOptions="Center" HorizontalOptions="Center" />
+    </Grid>
+</ContentPage>

@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:MauiApp1.ViewModels"
+             x:Class="MauiApp1.Views.BookmarksPage"
+             Title="المحفوظات"
+             BackgroundColor="#0A0A0A">
+
+
+
+    <Grid RowDefinitions="Auto,Auto,*">
+        <!-- Header -->
+        <Grid Grid.Row="0" Padding="15,10" BackgroundColor="#1A1A1A" ColumnDefinitions="Auto,*">
+            <Button Grid.Column="0" Text="←" FontSize="24" BackgroundColor="Transparent"
+                    TextColor="White" Padding="0" WidthRequest="40"
+                    Command="{Binding BackCommand}" />
+            <Label Grid.Column="1" Text="المحفوظات" FontSize="20" FontAttributes="Bold"
+                   TextColor="White" VerticalOptions="Center" />
+        </Grid>
+
+        <!-- Tabs -->
+        <Grid Grid.Row="1" Padding="15,10" BackgroundColor="#1A1A1A" ColumnDefinitions="*,*">
+            <Button Grid.Column="0" Text="📝 المنشورات" BackgroundColor="Transparent"
+                    TextColor="{Binding PostsTabColor}" FontSize="14"
+                    Command="{Binding SelectTabCommand}" CommandParameter="0" />
+            <Button Grid.Column="1" Text="📁 الملفات" BackgroundColor="Transparent"
+                    TextColor="{Binding ResourcesTabColor}" FontSize="14"
+                    Command="{Binding SelectTabCommand}" CommandParameter="1" />
+        </Grid>
+
+        <!-- Content -->
+        <RefreshView Grid.Row="2" IsRefreshing="{Binding IsRefreshing}" Command="{Binding RefreshCommand}">
+            <Grid>
+                <!-- Posts List -->
+                <CollectionView ItemsSource="{Binding BookmarkedPosts}" IsVisible="{Binding ShowPosts}">
+                    <CollectionView.EmptyView>
+                        <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center"
+                                             Spacing="10" Padding="20">
+                            <Label Text="🔖" FontSize="48" HorizontalOptions="Center" />
+                            <Label Text="لا توجد منشورات محفوظة" FontSize="16" TextColor="#888"
+                                   HorizontalOptions="Center" />
+                            <Label Text="اضغط على أيقونة الحفظ في أي منشور لإضافته هنا"
+                                   FontSize="13" TextColor="#666" HorizontalOptions="Center"
+                                   HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+                    </CollectionView.EmptyView>
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <SwipeView>
+                                <SwipeView.RightItems>
+                                    <SwipeItems>
+                                        <SwipeItem Text="إزالة" BackgroundColor="#F33E58"
+                                                   Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:BookmarksViewModel}}, Path=RemovePostBookmarkCommand}"
+                                                   CommandParameter="{Binding .}" />
+                                    </SwipeItems>
+                                </SwipeView.RightItems>
+
+                                <Frame Margin="15,5" CornerRadius="12" Padding="15"
+                                       BackgroundColor="#1A1A1A" BorderColor="Transparent">
+                                    <Frame.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:BookmarksViewModel}}, Path=OpenPostCommand}"
+                                            CommandParameter="{Binding .}" />
+                                    </Frame.GestureRecognizers>
+
+                                    <VerticalStackLayout Spacing="8">
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <Label Grid.Column="0" Text="{Binding Title}" FontSize="15"
+                                                   FontAttributes="Bold" TextColor="White"
+                                                   LineBreakMode="TailTruncation" />
+                                            <Label Grid.Column="1" Text="🔖" FontSize="16"
+                                                   TextColor="#6C5CE7" />
+                                        </Grid>
+
+                                        <Label Text="{Binding Content}" FontSize="13" TextColor="#AAA"
+                                               LineBreakMode="TailTruncation" MaxLines="2" />
+
+                                        <HorizontalStackLayout Spacing="15">
+                                            <Label Text="{Binding UserProfile.DisplayName}" FontSize="12"
+                                                   TextColor="#888" />
+                                            <Label Text="{Binding CategoryDisplay}" FontSize="12"
+                                                   TextColor="#6C5CE7" />
+                                            <Label Text="{Binding CommentsCount, StringFormat='💬 {0}'}"
+                                                   FontSize="12" TextColor="#666" />
+                                            <Label Text="{Binding TimeAgo}" FontSize="12" TextColor="#555" />
+                                        </HorizontalStackLayout>
+                                    </VerticalStackLayout>
+                                </Frame>
+                            </SwipeView>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <!-- Resources List -->
+                <CollectionView ItemsSource="{Binding BookmarkedResources}" IsVisible="{Binding ShowResources}">
+                    <CollectionView.EmptyView>
+                        <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center"
+                                             Spacing="10" Padding="20">
+                            <Label Text="📁" FontSize="48" HorizontalOptions="Center" />
+                            <Label Text="لا توجد ملفات محفوظة" FontSize="16" TextColor="#888"
+                                   HorizontalOptions="Center" />
+                            <Label Text="اضغط على أيقونة الحفظ في أي ملف لإضافته هنا"
+                                   FontSize="13" TextColor="#666" HorizontalOptions="Center"
+                                   HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+                    </CollectionView.EmptyView>
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <SwipeView>
+                                <SwipeView.RightItems>
+                                    <SwipeItems>
+                                        <SwipeItem Text="إزالة" BackgroundColor="#F33E58"
+                                                   Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:BookmarksViewModel}}, Path=RemoveResourceBookmarkCommand}"
+                                                   CommandParameter="{Binding .}" />
+                                    </SwipeItems>
+                                </SwipeView.RightItems>
+
+                                <Frame Margin="15,5" CornerRadius="12" Padding="15"
+                                       BackgroundColor="#1A1A1A" BorderColor="Transparent">
+                                    <Frame.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:BookmarksViewModel}}, Path=OpenResourceCommand}"
+                                            CommandParameter="{Binding .}" />
+                                    </Frame.GestureRecognizers>
+
+                                    <Grid ColumnDefinitions="50,*,Auto">
+                                        <!-- File Icon -->
+                                        <Frame Grid.Column="0" CornerRadius="10" Padding="0"
+                                               HeightRequest="50" WidthRequest="50"
+                                               BackgroundColor="#333" BorderColor="Transparent">
+                                            <Label Text="{Binding FileIcon}" FontSize="24"
+                                                   HorizontalOptions="Center" VerticalOptions="Center" />
+                                        </Frame>
+
+                                        <!-- Info -->
+                                        <VerticalStackLayout Grid.Column="1" Margin="12,0,0,0"
+                                                             VerticalOptions="Center" Spacing="3">
+                                            <Label Text="{Binding Title}" FontSize="14" FontAttributes="Bold"
+                                                   TextColor="White" LineBreakMode="TailTruncation" />
+                                            <HorizontalStackLayout Spacing="10">
+                                                <Label Text="{Binding ResourceTypeDisplay}" FontSize="12"
+                                                       TextColor="#6C5CE7" />
+                                                <Label Text="{Binding FileSizeDisplay}" FontSize="12"
+                                                       TextColor="#888" />
+                                            </HorizontalStackLayout>
+                                            <Label Text="{Binding DownloadCount, StringFormat='⬇️ {0} تحميل'}"
+                                                   FontSize="11" TextColor="#666" />
+                                        </VerticalStackLayout>
+
+                                        <!-- Bookmark Icon -->
+                                        <Label Grid.Column="2" Text="🔖" FontSize="16"
+                                               TextColor="#6C5CE7" VerticalOptions="Center" />
+                                    </Grid>
+                                </Frame>
+                            </SwipeView>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <!-- Loading -->
+                <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"
+                                   Color="#6C5CE7" VerticalOptions="Center" HorizontalOptions="Center" />
+            </Grid>
+        </RefreshView>
+    </Grid>
+</ContentPage>

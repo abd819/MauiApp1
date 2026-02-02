@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:MauiApp1.ViewModels"
+             x:Class="MauiApp1.Views.UploadResourcePage"
+             Title="رفع ملف"
+             BackgroundColor="#0A0A0A">
+
+
+
+    <Grid RowDefinitions="Auto,*,Auto">
+        <!-- Header -->
+        <Grid Grid.Row="0" Padding="15,10" BackgroundColor="#1A1A1A" ColumnDefinitions="Auto,*,Auto">
+            <Button Grid.Column="0" Text="إلغاء" BackgroundColor="Transparent" TextColor="#888"
+                    Command="{Binding CancelCommand}" />
+            <Label Grid.Column="1" Text="رفع ملف جديد" FontSize="18" FontAttributes="Bold"
+                   TextColor="White" HorizontalOptions="Center" VerticalOptions="Center" />
+            <Button Grid.Column="2" Text="رفع" BackgroundColor="#6C5CE7" TextColor="White"
+                    CornerRadius="15" Padding="15,8" Command="{Binding UploadCommand}"
+                    IsEnabled="{Binding CanUpload}" />
+        </Grid>
+
+        <ScrollView Grid.Row="1" Padding="15">
+            <VerticalStackLayout Spacing="20">
+                <!-- File Selection -->
+                <Frame CornerRadius="15" BackgroundColor="#1E1E1E" Padding="30" BorderColor="#333"
+                       IsVisible="{Binding HasNoFile}">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SelectFileCommand}" />
+                    </Frame.GestureRecognizers>
+                    <VerticalStackLayout Spacing="15" HorizontalOptions="Center">
+                        <Label Text="📁" FontSize="48" HorizontalOptions="Center" />
+                        <Label Text="اضغط لاختيار ملف" FontSize="16" TextColor="White" HorizontalOptions="Center" />
+                        <Label Text="PDF, DOC, PPT, XLS, صور (حد 50MB)" FontSize="12" TextColor="#666" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Selected File Preview -->
+                <Frame CornerRadius="15" BackgroundColor="#1E1E1E" Padding="15" BorderColor="#6C5CE7"
+                       IsVisible="{Binding HasFile}">
+                    <Grid ColumnDefinitions="Auto,*,Auto">
+                        <Label Grid.Column="0" Text="{Binding FileIcon}" FontSize="36" VerticalOptions="Center" />
+                        <VerticalStackLayout Grid.Column="1" Margin="15,0" VerticalOptions="Center">
+                            <Label Text="{Binding FileName}" FontSize="14" FontAttributes="Bold" TextColor="White"
+                                   LineBreakMode="TailTruncation" />
+                            <Label Text="{Binding FileSize}" FontSize="12" TextColor="#888" />
+                        </VerticalStackLayout>
+                        <Button Grid.Column="2" Text="✕" BackgroundColor="#333" TextColor="White"
+                                CornerRadius="15" WidthRequest="35" HeightRequest="35"
+                                Command="{Binding ClearFileCommand}" />
+                    </Grid>
+                </Frame>
+
+                <!-- Resource Type -->
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="نوع الملف" FontSize="14" TextColor="#888" />
+                    <FlexLayout Wrap="Wrap" JustifyContent="Start">
+                        <Button Text="📖 درس" Margin="0,0,8,8" CornerRadius="20" Padding="15,10"
+                                BackgroundColor="{Binding LessonButtonColor}" TextColor="White"
+                                Command="{Binding SetTypeCommand}" CommandParameter="lesson" />
+                        <Button Text="📝 امتحان" Margin="0,0,8,8" CornerRadius="20" Padding="15,10"
+                                BackgroundColor="{Binding ExamButtonColor}" TextColor="White"
+                                Command="{Binding SetTypeCommand}" CommandParameter="exam" />
+                        <Button Text="📋 ملخص" Margin="0,0,8,8" CornerRadius="20" Padding="15,10"
+                                BackgroundColor="{Binding SummaryButtonColor}" TextColor="White"
+                                Command="{Binding SetTypeCommand}" CommandParameter="summary" />
+                        <Button Text="✏️ تمرين" Margin="0,0,8,8" CornerRadius="20" Padding="15,10"
+                                BackgroundColor="{Binding ExerciseButtonColor}" TextColor="White"
+                                Command="{Binding SetTypeCommand}" CommandParameter="exercise" />
+                        <Button Text="🎯 مشروع" Margin="0,0,8,8" CornerRadius="20" Padding="15,10"
+                                BackgroundColor="{Binding ProjectButtonColor}" TextColor="White"
+                                Command="{Binding SetTypeCommand}" CommandParameter="project" />
+                    </FlexLayout>
+                </VerticalStackLayout>
+
+                <!-- Title -->
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="عنوان الملف *" FontSize="14" TextColor="#888" />
+                    <Frame CornerRadius="10" BackgroundColor="#1E1E1E" Padding="5" BorderColor="Transparent">
+                        <Entry Placeholder="مثال: ملخص الفصل الأول" PlaceholderColor="#666"
+                               Text="{Binding ResourceTitle}" TextColor="White" BackgroundColor="Transparent" />
+                    </Frame>
+                </VerticalStackLayout>
+
+                <!-- Description -->
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="وصف (اختياري)" FontSize="14" TextColor="#888" />
+                    <Frame CornerRadius="10" BackgroundColor="#1E1E1E" Padding="10" BorderColor="Transparent">
+                        <Editor Placeholder="أضف وصفاً للملف..." PlaceholderColor="#666"
+                                Text="{Binding Description}" TextColor="White" BackgroundColor="Transparent"
+                                HeightRequest="80" AutoSize="TextChanges" />
+                    </Frame>
+                </VerticalStackLayout>
+
+                <!-- Subject Selection -->
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="المادة (اختياري)" FontSize="14" TextColor="#888" />
+                    <Frame CornerRadius="10" BackgroundColor="#1E1E1E" Padding="0" BorderColor="Transparent">
+                        <Picker Title="اختر المادة" SelectedItem="{Binding SelectedSubject}"
+                                TextColor="White" TitleColor="#666" BackgroundColor="Transparent">
+                            <Picker.ItemsSource>
+                                <x:Array Type="{x:Type x:String}">
+                                    <x:String>الخوارزميات</x:String>
+                                    <x:String>قواعد البيانات</x:String>
+                                    <x:String>التحليل الرياضي</x:String>
+                                    <x:String>الفيزياء</x:String>
+                                    <x:String>أخرى</x:String>
+                                </x:Array>
+                            </Picker.ItemsSource>
+                        </Picker>
+                    </Frame>
+                </VerticalStackLayout>
+
+                <!-- Academic Info -->
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <VerticalStackLayout Grid.Column="0" Spacing="5">
+                        <Label Text="السنة الدراسية" FontSize="14" TextColor="#888" />
+                        <Frame CornerRadius="10" BackgroundColor="#1E1E1E" Padding="0" BorderColor="Transparent">
+                            <Picker Title="اختر" SelectedItem="{Binding AcademicYear}"
+                                    TextColor="White" TitleColor="#666">
+                                <Picker.ItemsSource>
+                                    <x:Array Type="{x:Type x:String}">
+                                        <x:String>2024/2025</x:String>
+                                        <x:String>2023/2024</x:String>
+                                        <x:String>2022/2023</x:String>
+                                    </x:Array>
+                                </Picker.ItemsSource>
+                            </Picker>
+                        </Frame>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1" Spacing="5">
+                        <Label Text="الفصل" FontSize="14" TextColor="#888" />
+                        <Frame CornerRadius="10" BackgroundColor="#1E1E1E" Padding="0" BorderColor="Transparent">
+                            <Picker Title="اختر" SelectedItem="{Binding Semester}"
+                                    TextColor="White" TitleColor="#666">
+                                <Picker.ItemsSource>
+                                    <x:Array Type="{x:Type x:String}">
+                                        <x:String>الفصل الأول</x:String>
+                                        <x:String>الفصل الثاني</x:String>
+                                    </x:Array>
+                                </Picker.ItemsSource>
+                            </Picker>
+                        </Frame>
+                    </VerticalStackLayout>
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Upload Progress -->
+        <Frame Grid.Row="2" BackgroundColor="#1A1A1A" Padding="15" CornerRadius="0" BorderColor="Transparent"
+               IsVisible="{Binding IsUploading}">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="جاري الرفع..." FontSize="14" TextColor="White" HorizontalOptions="Center" />
+                <ProgressBar Progress="{Binding UploadProgress}" ProgressColor="#6C5CE7" />
+            </VerticalStackLayout>
+        </Frame>
+
+        <!-- Loading -->
+        <ActivityIndicator Grid.RowSpan="3" IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"
+                           Color="#6C5CE7" VerticalOptions="Center" HorizontalOptions="Center" />
+    </Grid>
+</ContentPage>

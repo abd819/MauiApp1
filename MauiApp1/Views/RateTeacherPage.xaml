@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:MauiApp1.ViewModels"
+             x:Class="MauiApp1.Views.RateTeacherPage"
+             Title="تقييم الأستاذ"
+             BackgroundColor="#0A0A0A">
+
+
+
+    <Grid RowDefinitions="Auto,*,Auto">
+        <!-- Header -->
+        <Grid Grid.Row="0" Padding="15,10" BackgroundColor="#1A1A1A" ColumnDefinitions="Auto,*,Auto">
+            <Button Grid.Column="0" Text="إلغاء" BackgroundColor="Transparent" TextColor="#888"
+                    Command="{Binding CancelCommand}" />
+            <Label Grid.Column="1" Text="تقييم الأستاذ" FontSize="18" FontAttributes="Bold"
+                   TextColor="White" HorizontalOptions="Center" VerticalOptions="Center" />
+            <Button Grid.Column="2" Text="إرسال" BackgroundColor="#6C5CE7" TextColor="White"
+                    CornerRadius="15" Padding="15,8" Command="{Binding SubmitCommand}" />
+        </Grid>
+
+        <ScrollView Grid.Row="1" Padding="15">
+            <VerticalStackLayout Spacing="20">
+                <!-- Teacher Name -->
+                <Frame CornerRadius="10" BackgroundColor="#1E1E1E" Padding="15" BorderColor="Transparent">
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="👨‍🏫" FontSize="24" />
+                        <Label Text="{Binding TeacherName}" FontSize="18" FontAttributes="Bold"
+                               TextColor="White" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </Frame>
+
+                <!-- Overall Rating -->
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="التقييم العام" FontSize="16" FontAttributes="Bold" TextColor="White" />
+                    <Frame CornerRadius="15" BackgroundColor="#1E1E1E" Padding="20" BorderColor="Transparent">
+                        <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                            <HorizontalStackLayout Spacing="15" HorizontalOptions="Center">
+                                <Label Text="⭐" FontSize="40" Opacity="{Binding Star1Opacity}">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding SetRatingCommand}" CommandParameter="1" />
+                                    </Label.GestureRecognizers>
+                                </Label>
+                                <Label Text="⭐" FontSize="40" Opacity="{Binding Star2Opacity}">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding SetRatingCommand}" CommandParameter="2" />
+                                    </Label.GestureRecognizers>
+                                </Label>
+                                <Label Text="⭐" FontSize="40" Opacity="{Binding Star3Opacity}">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding SetRatingCommand}" CommandParameter="3" />
+                                    </Label.GestureRecognizers>
+                                </Label>
+                                <Label Text="⭐" FontSize="40" Opacity="{Binding Star4Opacity}">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding SetRatingCommand}" CommandParameter="4" />
+                                    </Label.GestureRecognizers>
+                                </Label>
+                                <Label Text="⭐" FontSize="40" Opacity="{Binding Star5Opacity}">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding SetRatingCommand}" CommandParameter="5" />
+                                    </Label.GestureRecognizers>
+                                </Label>
+                            </HorizontalStackLayout>
+                            <Label Text="{Binding RatingText}" FontSize="14" TextColor="#888" HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </VerticalStackLayout>
+
+                <!-- Detailed Ratings -->
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="تقييمات تفصيلية (اختياري)" FontSize="16" FontAttributes="Bold" TextColor="White" />
+
+                    <!-- Teaching Quality -->
+                    <Frame CornerRadius="10" BackgroundColor="#1E1E1E" Padding="15" BorderColor="Transparent">
+                        <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto">
+                            <Label Grid.Row="0" Grid.Column="0" Text="جودة التدريس" FontSize="14" TextColor="#CCC" />
+                            <Label Grid.Row="0" Grid.Column="1" Text="{Binding TeachingQuality}" FontSize="14" TextColor="#6C5CE7" />
+                            <Slider Grid.Row="1" Grid.ColumnSpan="2" Minimum="0" Maximum="5"
+                                    Value="{Binding TeachingQuality}" ThumbColor="#6C5CE7" MinimumTrackColor="#6C5CE7" />
+                        </Grid>
+                    </Frame>
+
+                    <!-- Accessibility -->
+                    <Frame CornerRadius="10" BackgroundColor="#1E1E1E" Padding="15" BorderColor="Transparent">
+                        <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto">
+                            <Label Grid.Row="0" Grid.Column="0" Text="سهولة التواصل" FontSize="14" TextColor="#CCC" />
+                            <Label Grid.Row="0" Grid.Column="1" Text="{Binding AccessibilityRating}" FontSize="14" TextColor="#31A24C" />
+                            <Slider Grid.Row="1" Grid.ColumnSpan="2" Minimum="0" Maximum="5"
+                                    Value="{Binding AccessibilityRating}" ThumbColor="#31A24C" MinimumTrackColor="#31A24C" />
+                        </Grid>
+                    </Frame>
+
+                    <!-- Grading Fairness -->
+                    <Frame CornerRadius="10" BackgroundColor="#1E1E1E" Padding="15" BorderColor="Transparent">
+                        <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto">
+                            <Label Grid.Row="0" Grid.Column="0" Text="عدالة التقييم" FontSize="14" TextColor="#CCC" />
+                            <Label Grid.Row="0" Grid.Column="1" Text="{Binding GradingRating}" FontSize="14" TextColor="#F7B928" />
+                            <Slider Grid.Row="1" Grid.ColumnSpan="2" Minimum="0" Maximum="5"
+                                    Value="{Binding GradingRating}" ThumbColor="#F7B928" MinimumTrackColor="#F7B928" />
+                        </Grid>
+                    </Frame>
+                </VerticalStackLayout>
+
+                <!-- Subject Name -->
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="المادة التي درستها معه" FontSize="14" TextColor="#888" />
+                    <Frame CornerRadius="10" BackgroundColor="#1E1E1E" Padding="5" BorderColor="Transparent">
+                        <Entry Placeholder="مثال: الخوارزميات" PlaceholderColor="#666"
+                               Text="{Binding SubjectName}" TextColor="White" BackgroundColor="Transparent" />
+                    </Frame>
+                </VerticalStackLayout>
+
+                <!-- Review Text -->
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="رأيك (اختياري)" FontSize="14" TextColor="#888" />
+                    <Frame CornerRadius="10" BackgroundColor="#1E1E1E" Padding="10" BorderColor="Transparent">
+                        <Editor Placeholder="شارك تجربتك مع هذا الأستاذ..." PlaceholderColor="#666"
+                                Text="{Binding ReviewText}" TextColor="White" BackgroundColor="Transparent"
+                                HeightRequest="120" AutoSize="TextChanges" />
+                    </Frame>
+                </VerticalStackLayout>
+
+                <!-- Anonymous Toggle -->
+                <Grid ColumnDefinitions="*,Auto" Padding="5">
+                    <VerticalStackLayout Grid.Column="0">
+                        <Label Text="تقييم مجهول" FontSize="14" TextColor="White" />
+                        <Label Text="لن يظهر اسمك مع التقييم" FontSize="12" TextColor="#666" />
+                    </VerticalStackLayout>
+                    <Switch Grid.Column="1" IsToggled="{Binding IsAnonymous}"
+                            OnColor="#6C5CE7" ThumbColor="White" />
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Loading -->
+        <ActivityIndicator Grid.RowSpan="3" IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"
+                           Color="#6C5CE7" VerticalOptions="Center" HorizontalOptions="Center" />
+    </Grid>
+</ContentPage>

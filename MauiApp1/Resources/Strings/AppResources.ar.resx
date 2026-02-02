@@ -1,0 +1,436 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- App General -->
+  <data name="AppName" xml:space="preserve">
+    <value>ديوين</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>موافق</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>حفظ</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>تعديل</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>بحث</value>
+  </data>
+  <data name="Loading" xml:space="preserve">
+    <value>جاري التحميل...</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>خطأ</value>
+  </data>
+  <data name="Success" xml:space="preserve">
+    <value>نجاح</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>نعم</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>لا</value>
+  </data>
+
+  <!-- Navigation Tabs -->
+  <data name="TabHome" xml:space="preserve">
+    <value>الرئيسية</value>
+  </data>
+  <data name="TabTeachers" xml:space="preserve">
+    <value>الأساتذة</value>
+  </data>
+  <data name="TabSubjects" xml:space="preserve">
+    <value>المواد</value>
+  </data>
+  <data name="TabResources" xml:space="preserve">
+    <value>الموارد</value>
+  </data>
+  <data name="TabProfile" xml:space="preserve">
+    <value>الملف</value>
+  </data>
+
+  <!-- Feed Page -->
+  <data name="FeedTitle" xml:space="preserve">
+    <value>المنشورات</value>
+  </data>
+  <data name="NewPost" xml:space="preserve">
+    <value>منشور جديد</value>
+  </data>
+  <data name="NoPosts" xml:space="preserve">
+    <value>لا توجد منشورات بعد</value>
+  </data>
+  <data name="BeFirstToPost" xml:space="preserve">
+    <value>كن أول من يشارك تجربته!</value>
+  </data>
+  <data name="AllCategories" xml:space="preserve">
+    <value>الكل</value>
+  </data>
+  <data name="CategoryTeachers" xml:space="preserve">
+    <value>الأساتذة</value>
+  </data>
+  <data name="CategorySubjects" xml:space="preserve">
+    <value>المواد</value>
+  </data>
+  <data name="CategoryExams" xml:space="preserve">
+    <value>الامتحانات</value>
+  </data>
+  <data name="CategoryTips" xml:space="preserve">
+    <value>نصائح</value>
+  </data>
+  <data name="Reactions" xml:space="preserve">
+    <value>تفاعل</value>
+  </data>
+  <data name="Comments" xml:space="preserve">
+    <value>تعليقات</value>
+  </data>
+
+  <!-- Create Post -->
+  <data name="CreatePostTitle" xml:space="preserve">
+    <value>منشور جديد</value>
+  </data>
+  <data name="PostTitleLabel" xml:space="preserve">
+    <value>العنوان</value>
+  </data>
+  <data name="PostContentLabel" xml:space="preserve">
+    <value>المحتوى</value>
+  </data>
+  <data name="PostAnonymously" xml:space="preserve">
+    <value>نشر كمجهول</value>
+  </data>
+  <data name="AnonymousHint" xml:space="preserve">
+    <value>لن يظهر اسمك في المنشور</value>
+  </data>
+  <data name="Publish" xml:space="preserve">
+    <value>نشر</value>
+  </data>
+
+  <!-- Teachers -->
+  <data name="TeachersTitle" xml:space="preserve">
+    <value>الأساتذة</value>
+  </data>
+  <data name="SearchTeachers" xml:space="preserve">
+    <value>البحث عن أستاذ...</value>
+  </data>
+  <data name="NoTeachers" xml:space="preserve">
+    <value>لا يوجد أساتذة</value>
+  </data>
+  <data name="RateTeacher" xml:space="preserve">
+    <value>تقييم الأستاذ</value>
+  </data>
+  <data name="TeachingQuality" xml:space="preserve">
+    <value>جودة التدريس</value>
+  </data>
+  <data name="Accessibility" xml:space="preserve">
+    <value>سهولة التواصل</value>
+  </data>
+  <data name="GradingFairness" xml:space="preserve">
+    <value>عدالة التقييم</value>
+  </data>
+  <data name="WriteReview" xml:space="preserve">
+    <value>اكتب مراجعة (اختياري)</value>
+  </data>
+  <data name="SubmitRating" xml:space="preserve">
+    <value>إرسال التقييم</value>
+  </data>
+  <data name="Ratings" xml:space="preserve">
+    <value>تقييمات</value>
+  </data>
+
+  <!-- Subjects -->
+  <data name="SubjectsTitle" xml:space="preserve">
+    <value>المواد الدراسية</value>
+  </data>
+  <data name="SearchSubjects" xml:space="preserve">
+    <value>البحث عن مادة...</value>
+  </data>
+  <data name="NoSubjects" xml:space="preserve">
+    <value>لا توجد مواد</value>
+  </data>
+  <data name="Credits" xml:space="preserve">
+    <value>وحدات</value>
+  </data>
+  <data name="Difficulty" xml:space="preserve">
+    <value>الصعوبة</value>
+  </data>
+  <data name="DifficultyEasy" xml:space="preserve">
+    <value>سهل</value>
+  </data>
+  <data name="DifficultyMedium" xml:space="preserve">
+    <value>متوسط</value>
+  </data>
+  <data name="DifficultyHard" xml:space="preserve">
+    <value>صعب</value>
+  </data>
+  <data name="DifficultyVeryHard" xml:space="preserve">
+    <value>صعب جداً</value>
+  </data>
+
+  <!-- Resources -->
+  <data name="ResourcesTitle" xml:space="preserve">
+    <value>الموارد</value>
+  </data>
+  <data name="SearchResources" xml:space="preserve">
+    <value>البحث عن ملف...</value>
+  </data>
+  <data name="NoResources" xml:space="preserve">
+    <value>لا توجد موارد</value>
+  </data>
+  <data name="UploadResource" xml:space="preserve">
+    <value>رفع ملف</value>
+  </data>
+  <data name="ResourceTypeLesson" xml:space="preserve">
+    <value>درس</value>
+  </data>
+  <data name="ResourceTypeExam" xml:space="preserve">
+    <value>امتحان</value>
+  </data>
+  <data name="ResourceTypeSummary" xml:space="preserve">
+    <value>ملخص</value>
+  </data>
+  <data name="ResourceTypeExercise" xml:space="preserve">
+    <value>تمرين</value>
+  </data>
+  <data name="ResourceTypeProject" xml:space="preserve">
+    <value>مشروع</value>
+  </data>
+  <data name="ResourceTypeOther" xml:space="preserve">
+    <value>أخرى</value>
+  </data>
+  <data name="Downloads" xml:space="preserve">
+    <value>تحميل</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>تحميل</value>
+  </data>
+  <data name="SelectFile" xml:space="preserve">
+    <value>اختر ملف</value>
+  </data>
+
+  <!-- Profile -->
+  <data name="ProfileTitle" xml:space="preserve">
+    <value>الملف الشخصي</value>
+  </data>
+  <data name="EditProfile" xml:space="preserve">
+    <value>تعديل الملف</value>
+  </data>
+  <data name="Posts" xml:space="preserve">
+    <value>المنشورات</value>
+  </data>
+  <data name="Followers" xml:space="preserve">
+    <value>المتابعون</value>
+  </data>
+  <data name="Following" xml:space="preserve">
+    <value>يتابع</value>
+  </data>
+  <data name="Saved" xml:space="preserve">
+    <value>المحفوظات</value>
+  </data>
+  <data name="Liked" xml:space="preserve">
+    <value>الإعجابات</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>الإعدادات</value>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>تسجيل الخروج</value>
+  </data>
+  <data name="LogoutConfirm" xml:space="preserve">
+    <value>هل أنت متأكد من تسجيل الخروج؟</value>
+  </data>
+  <data name="ChangeUniversity" xml:space="preserve">
+    <value>تغيير الجامعة</value>
+  </data>
+  <data name="NotificationSettings" xml:space="preserve">
+    <value>إعدادات الإشعارات</value>
+  </data>
+  <data name="DarkMode" xml:space="preserve">
+    <value>الوضع الليلي</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>اللغة</value>
+  </data>
+  <data name="AboutApp" xml:space="preserve">
+    <value>عن التطبيق</value>
+  </data>
+
+  <!-- Edit Profile -->
+  <data name="FullName" xml:space="preserve">
+    <value>الاسم الكامل</value>
+  </data>
+  <data name="Username" xml:space="preserve">
+    <value>اسم المستخدم</value>
+  </data>
+  <data name="Bio" xml:space="preserve">
+    <value>نبذة</value>
+  </data>
+  <data name="AcademicYear" xml:space="preserve">
+    <value>السنة الدراسية</value>
+  </data>
+  <data name="ChangePhoto" xml:space="preserve">
+    <value>تغيير الصورة</value>
+  </data>
+
+  <!-- Auth -->
+  <data name="Login" xml:space="preserve">
+    <value>تسجيل الدخول</value>
+  </data>
+  <data name="Register" xml:space="preserve">
+    <value>إنشاء حساب</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>البريد الإلكتروني</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>كلمة المرور</value>
+  </data>
+  <data name="ConfirmPassword" xml:space="preserve">
+    <value>تأكيد كلمة المرور</value>
+  </data>
+  <data name="ForgotPassword" xml:space="preserve">
+    <value>نسيت كلمة المرور؟</value>
+  </data>
+  <data name="NoAccount" xml:space="preserve">
+    <value>ليس لديك حساب؟</value>
+  </data>
+  <data name="HasAccount" xml:space="preserve">
+    <value>لديك حساب بالفعل؟</value>
+  </data>
+
+  <!-- Notifications -->
+  <data name="NotificationsTitle" xml:space="preserve">
+    <value>الإشعارات</value>
+  </data>
+  <data name="NoNotifications" xml:space="preserve">
+    <value>لا توجد إشعارات</value>
+  </data>
+  <data name="MarkAllRead" xml:space="preserve">
+    <value>تعيين الكل كمقروء</value>
+  </data>
+
+  <!-- Search -->
+  <data name="SearchTitle" xml:space="preserve">
+    <value>البحث</value>
+  </data>
+  <data name="SearchPlaceholder" xml:space="preserve">
+    <value>ابحث عن منشورات، أساتذة، مواد...</value>
+  </data>
+  <data name="NoResults" xml:space="preserve">
+    <value>لا توجد نتائج</value>
+  </data>
+  <data name="Users" xml:space="preserve">
+    <value>المستخدمون</value>
+  </data>
+
+  <!-- Institution -->
+  <data name="SelectUniversity" xml:space="preserve">
+    <value>اختر جامعتك</value>
+  </data>
+  <data name="SearchUniversity" xml:space="preserve">
+    <value>البحث عن جامعة...</value>
+  </data>
+  <data name="Students" xml:space="preserve">
+    <value>طالب</value>
+  </data>
+
+  <!-- Roles -->
+  <data name="RoleStudent" xml:space="preserve">
+    <value>طالب</value>
+  </data>
+  <data name="RoleTeacher" xml:space="preserve">
+    <value>أستاذ</value>
+  </data>
+  <data name="RoleAdmin" xml:space="preserve">
+    <value>مدير</value>
+  </data>
+  <data name="RoleModerator" xml:space="preserve">
+    <value>مشرف</value>
+  </data>
+
+  <!-- Year -->
+  <data name="Year1" xml:space="preserve">
+    <value>السنة الأولى</value>
+  </data>
+  <data name="Year2" xml:space="preserve">
+    <value>السنة الثانية</value>
+  </data>
+  <data name="Year3" xml:space="preserve">
+    <value>السنة الثالثة</value>
+  </data>
+  <data name="Year4" xml:space="preserve">
+    <value>السنة الرابعة</value>
+  </data>
+  <data name="Year5" xml:space="preserve">
+    <value>السنة الخامسة</value>
+  </data>
+
+  <!-- Semesters -->
+  <data name="Semester1" xml:space="preserve">
+    <value>الفصل الأول</value>
+  </data>
+  <data name="Semester2" xml:space="preserve">
+    <value>الفصل الثاني</value>
+  </data>
+  <data name="BothSemesters" xml:space="preserve">
+    <value>كلا الفصلين</value>
+  </data>
+  <data name="SummerSemester" xml:space="preserve">
+    <value>الفصل الصيفي</value>
+  </data>
+
+  <!-- Language Names -->
+  <data name="LanguageArabic" xml:space="preserve">
+    <value>العربية</value>
+  </data>
+  <data name="LanguageFrench" xml:space="preserve">
+    <value>الفرنسية</value>
+  </data>
+  <data name="LanguageEnglish" xml:space="preserve">
+    <value>الإنجليزية</value>
+  </data>
+</root>

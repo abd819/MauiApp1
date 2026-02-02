@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:MauiApp1.ViewModels"
+             x:Class="MauiApp1.Views.SubjectsPage"
+             Title="المواد الدراسية"
+             BackgroundColor="#0A0A0A">
+
+
+
+    <Grid RowDefinitions="Auto,Auto,*">
+        <!-- Header -->
+        <Grid Grid.Row="0" Padding="15,10" BackgroundColor="#1A1A1A">
+            <Label Text="المواد الدراسية" FontSize="22" FontAttributes="Bold" TextColor="White" VerticalOptions="Center" />
+        </Grid>
+
+        <!-- Search & Filter -->
+        <VerticalStackLayout Grid.Row="1" Spacing="10" Padding="10">
+            <!-- Search -->
+            <Frame CornerRadius="25" BackgroundColor="#1E1E1E" Padding="0" BorderColor="Transparent">
+                <Grid ColumnDefinitions="Auto,*">
+                    <Label Grid.Column="0" Text="&#x1F50D;" FontSize="18" Margin="15,0,5,0" VerticalOptions="Center" />
+                    <Entry Grid.Column="1" Placeholder="ابحث عن مادة..." PlaceholderColor="#666"
+                           Text="{Binding SearchQuery}" TextColor="White" BackgroundColor="Transparent"
+                           ReturnCommand="{Binding SearchCommand}" />
+                </Grid>
+            </Frame>
+
+            <!-- Year Filter -->
+            <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                <HorizontalStackLayout Spacing="8">
+                    <Button Text="الكل" Command="{Binding FilterByYearCommand}" CommandParameter="0"
+                            BackgroundColor="#6C5CE7" TextColor="White" CornerRadius="15" Padding="15,8" FontSize="12" />
+                    <Button Text="السنة 1" Command="{Binding FilterByYearCommand}" CommandParameter="1"
+                            BackgroundColor="#333" TextColor="White" CornerRadius="15" Padding="15,8" FontSize="12" />
+                    <Button Text="السنة 2" Command="{Binding FilterByYearCommand}" CommandParameter="2"
+                            BackgroundColor="#333" TextColor="White" CornerRadius="15" Padding="15,8" FontSize="12" />
+                    <Button Text="السنة 3" Command="{Binding FilterByYearCommand}" CommandParameter="3"
+                            BackgroundColor="#333" TextColor="White" CornerRadius="15" Padding="15,8" FontSize="12" />
+                    <Button Text="السنة 4" Command="{Binding FilterByYearCommand}" CommandParameter="4"
+                            BackgroundColor="#333" TextColor="White" CornerRadius="15" Padding="15,8" FontSize="12" />
+                    <Button Text="السنة 5" Command="{Binding FilterByYearCommand}" CommandParameter="5"
+                            BackgroundColor="#333" TextColor="White" CornerRadius="15" Padding="15,8" FontSize="12" />
+                </HorizontalStackLayout>
+            </ScrollView>
+        </VerticalStackLayout>
+
+        <!-- Subjects List -->
+        <RefreshView Grid.Row="2" IsRefreshing="{Binding IsRefreshing}" Command="{Binding RefreshCommand}">
+            <CollectionView ItemsSource="{Binding Subjects}">
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="10" Padding="20">
+                        <Label Text="&#x1F4DA;" FontSize="48" HorizontalOptions="Center" />
+                        <Label Text="لا توجد مواد" FontSize="18" TextColor="#888" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="10,5" CornerRadius="12" BackgroundColor="#1E1E1E" Padding="15" BorderColor="Transparent">
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:SubjectsViewModel}}, Path=OpenSubjectCommand}"
+                                                      CommandParameter="{Binding .}" />
+                            </Frame.GestureRecognizers>
+
+                            <Grid ColumnDefinitions="*,Auto">
+                                <VerticalStackLayout Grid.Column="0" Spacing="5">
+                                    <!-- Name & Code -->
+                                    <HorizontalStackLayout Spacing="8">
+                                        <Label Text="{Binding Name}" FontSize="16" FontAttributes="Bold" TextColor="White" />
+                                        <Frame CornerRadius="4" BackgroundColor="#333" Padding="6,2" BorderColor="Transparent" IsVisible="{Binding Code, Converter={StaticResource StringNotEmptyConverter}}">
+                                            <Label Text="{Binding Code}" FontSize="10" TextColor="#888" />
+                                        </Frame>
+                                    </HorizontalStackLayout>
+
+                                    <!-- Department -->
+                                    <Label Text="{Binding Department}" FontSize="13" TextColor="#888" />
+
+                                    <!-- Info Row -->
+                                    <HorizontalStackLayout Spacing="15">
+                                        <HorizontalStackLayout Spacing="3">
+                                            <Label Text="&#x1F4C5;" FontSize="12" />
+                                            <Label Text="{Binding YearDisplay}" FontSize="12" TextColor="#666" />
+                                        </HorizontalStackLayout>
+                                        <HorizontalStackLayout Spacing="3">
+                                            <Label Text="&#x1F4B3;" FontSize="12" />
+                                            <Label Text="{Binding CreditsDisplay}" FontSize="12" TextColor="#666" />
+                                        </HorizontalStackLayout>
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+
+                                <!-- Difficulty -->
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                    <Frame CornerRadius="8" Padding="10,5" BorderColor="Transparent"
+                                           BackgroundColor="{Binding DifficultyColor}">
+                                        <Label Text="{Binding DifficultyDisplay}" FontSize="11" TextColor="White" />
+                                    </Frame>
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+        <!-- Loading -->
+        <ActivityIndicator Grid.Row="2" IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"
+                           Color="#6C5CE7" VerticalOptions="Center" HorizontalOptions="Center" />
+    </Grid>
+</ContentPage>

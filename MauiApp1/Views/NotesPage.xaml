@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MauiApp1.ViewModels"
+             x:Class="MauiApp1.Views.NotesPage"
+             Title="مدونتي"
+             BackgroundColor="#0A0A0A">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Add" Command="{Binding OpenAddNoteCommand}" IconImageSource="add" />
+        <ToolbarItem Text="Logout" Command="{Binding LogoutCommand}" Priority="1" Order="Secondary" />
+    </ContentPage.ToolbarItems>
+
+    <Grid>
+        <!-- Empty State -->
+        <VerticalStackLayout IsVisible="{Binding IsEmpty}" 
+                            VerticalOptions="Center" 
+                            HorizontalOptions="Center"
+                            Padding="40"
+                            Spacing="20">
+            <Label Text="📝" 
+                   FontSize="80" 
+                   HorizontalOptions="Center"/>
+            <Label Text="No Notes Yet" 
+                   FontSize="24" 
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center"/>
+            <Label Text="Tap the + button above to create your first note" 
+                   FontSize="16" 
+                   TextColor="#B0B0B0"
+                   HorizontalTextAlignment="Center"/>
+            <Button Text="Create Note" 
+                    Command="{Binding OpenAddNoteCommand}"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="White"
+                    CornerRadius="25"
+                    HeightRequest="50"
+                    WidthRequest="200"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    Margin="0,20,0,0"/>
+        </VerticalStackLayout>
+
+        <!-- Notes List -->
+        <RefreshView IsRefreshing="{Binding IsBusy}" 
+                     Command="{Binding LoadNotesCommand}"
+                     IsVisible="{Binding HasNotes}">
+            <CollectionView ItemsSource="{Binding Notes}" 
+                           SelectionMode="None"
+                           Margin="10,0">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="8,8,8,8" 
+                               CornerRadius="12" 
+                               HasShadow="True" 
+                               Padding="0" 
+                               BackgroundColor="{Binding color}"
+                               BorderColor="#333333">
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:NotesViewModel}}, Path=SelectNoteCommand}"
+                                                      CommandParameter="{Binding .}" />
+                            </Frame.GestureRecognizers>
+                            <Grid Padding="15" RowDefinitions="Auto,Auto,Auto,Auto" ColumnDefinitions="*,Auto,Auto">
+                                <!-- Title -->
+                                <Label Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3"
+                                       Text="{Binding title}" 
+                                       FontAttributes="Bold" 
+                                       FontSize="18" 
+                                       TextColor="White" 
+                                       LineBreakMode="TailTruncation"
+                                       MaxLines="1"/>
+                                
+                                <!-- Category Badge -->
+                                <Frame Grid.Row="1" Grid.Column="0"
+                                       CornerRadius="10" 
+                                       BackgroundColor="#424242" 
+                                       Padding="8,4" 
+                                       HasShadow="False"
+                                       HorizontalOptions="Start"
+                                       Margin="0,5,0,0">
+                                    <Label Text="{Binding category}" 
+                                           TextColor="White" 
+                                           FontSize="11"/>
+                                </Frame>
+
+                                <!-- Content Preview -->
+                                <Label Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3"
+                                       Text="{Binding content}" 
+                                       LineBreakMode="TailTruncation" 
+                                       MaxLines="2" 
+                                       TextColor="#E0E0E0"
+                                       FontSize="14"
+                                       Margin="0,8,0,0" />
+
+                                <!-- Footer -->
+                                <Label Grid.Row="3" Grid.Column="0"
+                                       Text="{Binding created_at, StringFormat='Published {0:dd/MM/yyyy HH:mm}'}" 
+                                       FontSize="11" 
+                                       TextColor="#999999"
+                                       Margin="0,8,0,0" />
+
+                                <!-- Favorite Button -->
+                                <Button Grid.Row="3" Grid.Column="1" 
+                                        Text="{Binding is_favorite, Converter={StaticResource FavoriteIconConverter}}" 
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:NotesViewModel}}, Path=ToggleFavoriteCommand}"
+                                        CommandParameter="{Binding .}"
+                                        BackgroundColor="Transparent"
+                                        TextColor="{Binding is_favorite, Converter={StaticResource FavoriteColorConverter}}"
+                                        FontSize="20"
+                                        Padding="0"
+                                        HeightRequest="35"
+                                        WidthRequest="35"
+                                        VerticalOptions="End" />
+
+                                <!-- Delete Button -->
+                                <Button Grid.Row="3" Grid.Column="2" 
+                                        Text="🗑️" 
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:NotesViewModel}}, Path=DeleteNoteCommand}"
+                                        CommandParameter="{Binding .}"
+                                        BackgroundColor="Transparent"
+                                        TextColor="#FF6B6B"
+                                        FontSize="20"
+                                        Padding="0"
+                                        HeightRequest="35"
+                                        WidthRequest="35"
+                                        VerticalOptions="End" />
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+        <!-- Floating Action Button -->
+        <Button Text="+" 
+                Command="{Binding OpenAddNoteCommand}"
+                BackgroundColor="{StaticResource Primary}"
+                TextColor="White"
+                CornerRadius="30"
+                HeightRequest="60"
+                WidthRequest="60"
+                FontSize="32"
+                FontAttributes="Bold"
+                HorizontalOptions="End"
+                VerticalOptions="End"
+                Margin="0,0,20,20"
+                Shadow="{Shadow Brush=Black, Offset='0,4', Radius=8, Opacity=0.3}"/>
+    </Grid>
+</ContentPage>

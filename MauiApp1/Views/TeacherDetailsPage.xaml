@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:MauiApp1.ViewModels"
+             x:Class="MauiApp1.Views.TeacherDetailsPage"
+             Title="تفاصيل الأستاذ"
+             BackgroundColor="#0A0A0A">
+
+
+
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Spacing="0">
+                <!-- Teacher Header -->
+                <Frame CornerRadius="0" BackgroundColor="#1E1E1E" Padding="20" BorderColor="Transparent">
+                    <VerticalStackLayout Spacing="15">
+                        <!-- Avatar & Name -->
+                        <HorizontalStackLayout Spacing="15" HorizontalOptions="Center">
+                            <Frame CornerRadius="50" Padding="0" HeightRequest="100" WidthRequest="100"
+                                   IsClippedToBounds="True" BorderColor="#6C5CE7">
+                                <Image Source="{Binding Teacher.AvatarDisplay}" Aspect="AspectFill" />
+                            </Frame>
+                        </HorizontalStackLayout>
+
+                        <VerticalStackLayout Spacing="5" HorizontalOptions="Center">
+                            <HorizontalStackLayout Spacing="8" HorizontalOptions="Center">
+                                <Label Text="{Binding Teacher.FullName}" FontSize="22" FontAttributes="Bold"
+                                       TextColor="White" HorizontalOptions="Center" />
+                                <Label Text="✓" TextColor="#31A24C" FontSize="18"
+                                       IsVisible="{Binding Teacher.IsVerified}" />
+                            </HorizontalStackLayout>
+                            <Label Text="{Binding Teacher.Department}" FontSize="14" TextColor="#888"
+                                   HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+
+                        <!-- Rating Display -->
+                        <Frame CornerRadius="15" BackgroundColor="#2A2A2A" Padding="20,15"
+                               HorizontalOptions="Center" BorderColor="Transparent">
+                            <HorizontalStackLayout Spacing="20">
+                                <VerticalStackLayout HorizontalOptions="Center">
+                                    <HorizontalStackLayout Spacing="5" HorizontalOptions="Center">
+                                        <Label Text="⭐" FontSize="24" />
+                                        <Label Text="{Binding Teacher.AverageRating, StringFormat='{0:F1}'}"
+                                               FontSize="28" FontAttributes="Bold" TextColor="#F7B928" />
+                                    </HorizontalStackLayout>
+                                    <Label Text="{Binding Teacher.TotalRatings, StringFormat='{0} تقييم'}"
+                                           FontSize="12" TextColor="#888" HorizontalOptions="Center" />
+                                </VerticalStackLayout>
+
+                                <BoxView WidthRequest="1" BackgroundColor="#444" />
+
+                                <VerticalStackLayout HorizontalOptions="Center">
+                                    <Label Text="{Binding PostsCount}" FontSize="24" FontAttributes="Bold"
+                                           TextColor="White" HorizontalOptions="Center" />
+                                    <Label Text="منشور" FontSize="12" TextColor="#888" HorizontalOptions="Center" />
+                                </VerticalStackLayout>
+                            </HorizontalStackLayout>
+                        </Frame>
+
+                        <!-- Subjects -->
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="المواد التي يُدرّسها" FontSize="14" TextColor="#888" />
+                            <Label Text="{Binding Teacher.SubjectsDisplay}" FontSize="15" TextColor="White"
+                                   LineBreakMode="WordWrap" />
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Rating Breakdown -->
+                <Frame Margin="0,10,0,0" CornerRadius="0" BackgroundColor="#1A1A1A" Padding="15" BorderColor="Transparent">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="تفاصيل التقييم" FontSize="16" FontAttributes="Bold" TextColor="White" />
+
+                        <!-- Teaching Quality -->
+                        <Grid ColumnDefinitions="100,*,40">
+                            <Label Grid.Column="0" Text="جودة التدريس" FontSize="13" TextColor="#888" VerticalOptions="Center" />
+                            <ProgressBar Grid.Column="1" Progress="{Binding TeachingQualityProgress}"
+                                         ProgressColor="#6C5CE7" BackgroundColor="#333" />
+                            <Label Grid.Column="2" Text="{Binding TeachingQuality, StringFormat='{0:F1}'}"
+                                   FontSize="13" TextColor="White" HorizontalOptions="End" VerticalOptions="Center" />
+                        </Grid>
+
+                        <!-- Accessibility -->
+                        <Grid ColumnDefinitions="100,*,40">
+                            <Label Grid.Column="0" Text="سهولة التواصل" FontSize="13" TextColor="#888" VerticalOptions="Center" />
+                            <ProgressBar Grid.Column="1" Progress="{Binding AccessibilityProgress}"
+                                         ProgressColor="#31A24C" BackgroundColor="#333" />
+                            <Label Grid.Column="2" Text="{Binding Accessibility, StringFormat='{0:F1}'}"
+                                   FontSize="13" TextColor="White" HorizontalOptions="End" VerticalOptions="Center" />
+                        </Grid>
+
+                        <!-- Grading Fairness -->
+                        <Grid ColumnDefinitions="100,*,40">
+                            <Label Grid.Column="0" Text="عدالة التقييم" FontSize="13" TextColor="#888" VerticalOptions="Center" />
+                            <ProgressBar Grid.Column="1" Progress="{Binding GradingFairnessProgress}"
+                                         ProgressColor="#F7B928" BackgroundColor="#333" />
+                            <Label Grid.Column="2" Text="{Binding GradingFairness, StringFormat='{0:F1}'}"
+                                   FontSize="13" TextColor="White" HorizontalOptions="End" VerticalOptions="Center" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Reviews Section -->
+                <Frame Margin="0,10,0,0" CornerRadius="0" BackgroundColor="#1A1A1A" Padding="15" BorderColor="Transparent">
+                    <Label Text="آراء الطلاب" FontSize="16" FontAttributes="Bold" TextColor="White" />
+                </Frame>
+
+                <!-- Reviews List -->
+                <CollectionView ItemsSource="{Binding Ratings}" Margin="0">
+                    <CollectionView.EmptyView>
+                        <VerticalStackLayout Padding="30" HorizontalOptions="Center">
+                            <Label Text="لا توجد تقييمات بعد" FontSize="14" TextColor="#666" HorizontalOptions="Center" />
+                            <Label Text="كن أول من يُقيّم هذا الأستاذ!" FontSize="12" TextColor="#888" HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                    </CollectionView.EmptyView>
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame Margin="10,5" CornerRadius="10" BackgroundColor="#1E1E1E" Padding="15" BorderColor="Transparent">
+                                <VerticalStackLayout Spacing="10">
+                                    <!-- Header -->
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <VerticalStackLayout Grid.Column="0">
+                                            <Label Text="{Binding AuthorName}" FontSize="14" FontAttributes="Bold" TextColor="White" />
+                                            <Label Text="{Binding SubjectName}" FontSize="12" TextColor="#888" />
+                                        </VerticalStackLayout>
+                                        <VerticalStackLayout Grid.Column="1" HorizontalOptions="End">
+                                            <Label Text="{Binding OverallRatingStars}" FontSize="14" TextColor="#F7B928" />
+                                            <Label Text="{Binding TimeAgo}" FontSize="11" TextColor="#666" HorizontalOptions="End" />
+                                        </VerticalStackLayout>
+                                    </Grid>
+
+                                    <!-- Review Text -->
+                                    <Label Text="{Binding Review}" FontSize="14" TextColor="#CCC"
+                                           IsVisible="{Binding Review, Converter={StaticResource StringNotEmptyConverter}}" />
+                                </VerticalStackLayout>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <!-- Related Posts -->
+                <Frame Margin="0,10,0,0" CornerRadius="0" BackgroundColor="#1A1A1A" Padding="15" BorderColor="Transparent">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0" Text="منشورات عن هذا الأستاذ" FontSize="16" FontAttributes="Bold" TextColor="White" />
+                        <Label Grid.Column="1" Text="عرض الكل ←" FontSize="13" TextColor="#6C5CE7">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ViewAllPostsCommand}" />
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </Grid>
+                </Frame>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Bottom Action Button -->
+        <Button Grid.Row="1" Text="⭐ قيّم هذا الأستاذ" FontSize="16" FontAttributes="Bold"
+                BackgroundColor="#6C5CE7" TextColor="White" CornerRadius="0"
+                HeightRequest="55" Command="{Binding RateTeacherCommand}" />
+
+        <!-- Loading -->
+        <ActivityIndicator Grid.RowSpan="2" IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"
+                           Color="#6C5CE7" VerticalOptions="Center" HorizontalOptions="Center" />
+    </Grid>
+</ContentPage>

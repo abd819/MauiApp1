@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:MauiApp1.ViewModels"
+             x:Class="MauiApp1.Views.FeedPage"
+             Title="الرئيسية"
+             BackgroundColor="#0A0A0A">
+
+
+
+    <Grid RowDefinitions="Auto,Auto,*">
+        <!-- Header -->
+        <Grid Grid.Row="0" Padding="15,10" ColumnDefinitions="*,Auto,Auto" BackgroundColor="#1A1A1A">
+            <Label Text="DEWIN" FontSize="24" FontAttributes="Bold" TextColor="#6C5CE7" VerticalOptions="Center" />
+
+            <Button Grid.Column="1" Text="&#x1F514;" BackgroundColor="Transparent"
+                    Command="{Binding OpenNotificationsCommand}"
+                    WidthRequest="44" HeightRequest="44" />
+
+            <Button Grid.Column="2" Text="&#x1F50D;" BackgroundColor="Transparent"
+                    Command="{Binding OpenSearchCommand}"
+                    WidthRequest="44" HeightRequest="44" />
+        </Grid>
+
+        <!-- Category Filter -->
+        <ScrollView Grid.Row="1" Orientation="Horizontal" HorizontalScrollBarVisibility="Never" Padding="10,5">
+            <HorizontalStackLayout Spacing="8">
+                <Button Text="الكل" Command="{Binding FilterByCategoryCommand}" CommandParameter=""
+                        BackgroundColor="{Binding SelectedCategory, Converter={StaticResource CategoryButtonColorConverter}, ConverterParameter=''}"
+                        TextColor="White" CornerRadius="15" Padding="15,8" FontSize="12" />
+                <Button Text="الأساتذة" Command="{Binding FilterByCategoryCommand}" CommandParameter="teachers"
+                        BackgroundColor="#333" TextColor="White" CornerRadius="15" Padding="15,8" FontSize="12" />
+                <Button Text="المواد" Command="{Binding FilterByCategoryCommand}" CommandParameter="subjects"
+                        BackgroundColor="#333" TextColor="White" CornerRadius="15" Padding="15,8" FontSize="12" />
+                <Button Text="الامتحانات" Command="{Binding FilterByCategoryCommand}" CommandParameter="exams"
+                        BackgroundColor="#333" TextColor="White" CornerRadius="15" Padding="15,8" FontSize="12" />
+                <Button Text="نصائح" Command="{Binding FilterByCategoryCommand}" CommandParameter="tips"
+                        BackgroundColor="#333" TextColor="White" CornerRadius="15" Padding="15,8" FontSize="12" />
+            </HorizontalStackLayout>
+        </ScrollView>
+
+        <!-- Posts List -->
+        <RefreshView Grid.Row="2" IsRefreshing="{Binding IsRefreshing}" Command="{Binding RefreshCommand}">
+            <CollectionView ItemsSource="{Binding Posts}"
+                            RemainingItemsThreshold="5"
+                            RemainingItemsThresholdReachedCommand="{Binding LoadMoreCommand}">
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="10" Padding="20">
+                        <Label Text="&#x1F4DD;" FontSize="48" HorizontalOptions="Center" />
+                        <Label Text="لا توجد منشورات بعد" FontSize="18" TextColor="#888" HorizontalOptions="Center" />
+                        <Label Text="كن أول من يشارك تجربته!" FontSize="14" TextColor="#666" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="10,5" CornerRadius="12" BackgroundColor="#1E1E1E" Padding="15" BorderColor="Transparent">
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:FeedViewModel}}, Path=OpenPostCommand}"
+                                                      CommandParameter="{Binding .}" />
+                            </Frame.GestureRecognizers>
+
+                            <VerticalStackLayout Spacing="10">
+                                <!-- Author Header -->
+                                <Grid ColumnDefinitions="40,*,Auto">
+                                    <Frame Grid.Column="0" CornerRadius="20" Padding="0"
+                                           HeightRequest="40" WidthRequest="40" IsClippedToBounds="True" BorderColor="Transparent">
+                                        <Image Source="{Binding AuthorAvatar}" Aspect="AspectFill" />
+                                    </Frame>
+
+                                    <VerticalStackLayout Grid.Column="1" Margin="10,0,0,0" VerticalOptions="Center">
+                                        <Label Text="{Binding AuthorName}" FontAttributes="Bold" TextColor="White" FontSize="14" />
+                                        <Label Text="{Binding TimeAgo}" FontSize="11" TextColor="#888" />
+                                    </VerticalStackLayout>
+
+                                    <Frame Grid.Column="2" CornerRadius="8" BackgroundColor="#333" Padding="8,4" BorderColor="Transparent">
+                                        <Label Text="{Binding CategoryDisplay}" FontSize="10" TextColor="White" />
+                                    </Frame>
+                                </Grid>
+
+                                <!-- Post Type Badge -->
+                                <HorizontalStackLayout Spacing="5">
+                                    <Label Text="{Binding PostTypeIcon}" FontSize="14" />
+                                    <Label Text="{Binding PostTypeDisplay}" FontSize="12" TextColor="#6C5CE7" />
+                                </HorizontalStackLayout>
+
+                                <!-- Title -->
+                                <Label Text="{Binding Title}" FontSize="16" FontAttributes="Bold"
+                                       TextColor="White" LineBreakMode="TailTruncation" MaxLines="2" />
+
+                                <!-- Content Preview -->
+                                <Label Text="{Binding ContentPreview}" FontSize="14" TextColor="#CCC"
+                                       LineBreakMode="TailTruncation" MaxLines="3" />
+
+                                <!-- Post Image (if exists) -->
+                                <Frame IsVisible="{Binding HasImage}" CornerRadius="8" Padding="0" IsClippedToBounds="True" BorderColor="Transparent">
+                                    <Image Source="{Binding ImageUrl}" Aspect="AspectFill" HeightRequest="180" />
+                                </Frame>
+
+                                <!-- Reactions & Stats -->
+                                <Grid ColumnDefinitions="*,Auto,Auto,Auto" Margin="0,5,0,0">
+                                    <!-- Reactions Summary -->
+                                    <HorizontalStackLayout Grid.Column="0" Spacing="3">
+                                        <Label Text="{Binding ReactionsCount}" FontSize="12" TextColor="#888" />
+                                        <Label Text="تفاعل" FontSize="12" TextColor="#888" />
+                                    </HorizontalStackLayout>
+
+                                    <!-- Comments -->
+                                    <HorizontalStackLayout Grid.Column="1" Spacing="3" Margin="10,0">
+                                        <Label Text="&#x1F4AC;" FontSize="14" />
+                                        <Label Text="{Binding CommentsCount}" FontSize="12" TextColor="#888" />
+                                    </HorizontalStackLayout>
+
+                                    <!-- Views -->
+                                    <HorizontalStackLayout Grid.Column="2" Spacing="3" Margin="10,0">
+                                        <Label Text="&#x1F441;" FontSize="14" />
+                                        <Label Text="{Binding ViewCount}" FontSize="12" TextColor="#888" />
+                                    </HorizontalStackLayout>
+
+                                    <!-- Bookmark -->
+                                    <Button Grid.Column="3" Text="&#x1F516;" BackgroundColor="Transparent"
+                                            TextColor="{Binding IsBookmarked, Converter={StaticResource BoolToColorConverter}}"
+                                            Padding="5" FontSize="16" />
+                                </Grid>
+
+                                <!-- Reaction Bar -->
+                                <HorizontalStackLayout Spacing="5" Margin="0,5,0,0">
+                                    <Button Text="&#x1F44D;" Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:FeedViewModel}}, Path=ReactCommand}"
+                                            CommandParameter="{Binding .}" BackgroundColor="#333" CornerRadius="15"
+                                            HeightRequest="32" MinimumWidthRequest="45" Padding="8,0" />
+                                    <Button Text="&#x2764;" BackgroundColor="#333" CornerRadius="15"
+                                            HeightRequest="32" MinimumWidthRequest="45" Padding="8,0" />
+                                    <Button Text="&#x1F602;" BackgroundColor="#333" CornerRadius="15"
+                                            HeightRequest="32" MinimumWidthRequest="45" Padding="8,0" />
+                                    <Button Text="&#x1F64F;" BackgroundColor="#333" CornerRadius="15"
+                                            HeightRequest="32" MinimumWidthRequest="45" Padding="8,0" />
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+        <!-- Floating Action Button -->
+        <Button Grid.Row="2" Text="+" FontSize="28" FontAttributes="Bold"
+                BackgroundColor="#6C5CE7" TextColor="White"
+                CornerRadius="30" WidthRequest="60" HeightRequest="60"
+                HorizontalOptions="End" VerticalOptions="End"
+                Margin="0,0,20,20" Shadow="{Shadow Brush='#6C5CE7', Opacity='0.5', Radius='10'}"
+                Command="{Binding CreatePostCommand}" />
+
+        <!-- Loading Indicator -->
+        <ActivityIndicator Grid.Row="2" IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"
+                           Color="#6C5CE7" VerticalOptions="Center" HorizontalOptions="Center" />
+    </Grid>
+</ContentPage>

@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:MauiApp1.ViewModels"
+             x:Class="MauiApp1.Views.PostDetailsPage"
+             Title="تفاصيل المنشور"
+             BackgroundColor="#0A0A0A">
+
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Spacing="0" Padding="0">
+                <!-- Post Content -->
+                <Frame Margin="0" CornerRadius="0" BackgroundColor="#1E1E1E" Padding="15" BorderColor="Transparent">
+                    <VerticalStackLayout Spacing="12">
+                        <!-- Author -->
+                        <Grid ColumnDefinitions="45,*,Auto">
+                            <Frame Grid.Column="0" CornerRadius="22" Padding="0"
+                                   HeightRequest="45" WidthRequest="45" IsClippedToBounds="True" BorderColor="Transparent">
+                                <Image Source="{Binding Post.AuthorAvatar}" Aspect="AspectFill" />
+                            </Frame>
+
+                            <VerticalStackLayout Grid.Column="1" Margin="10,0,0,0" VerticalOptions="Center">
+                                <Label Text="{Binding Post.AuthorName}" FontSize="15" FontAttributes="Bold" TextColor="White" />
+                                <Label Text="{Binding Post.TimeAgo}" FontSize="12" TextColor="#888" />
+                            </VerticalStackLayout>
+
+                            <Frame Grid.Column="2" CornerRadius="8" BackgroundColor="#333" Padding="8,4" BorderColor="Transparent">
+                                <Label Text="{Binding Post.CategoryDisplay}" FontSize="11" TextColor="White" />
+                            </Frame>
+                        </Grid>
+
+                        <!-- Type Badge -->
+                        <HorizontalStackLayout Spacing="5">
+                            <Label Text="{Binding Post.PostTypeIcon}" FontSize="16" />
+                            <Label Text="{Binding Post.PostTypeDisplay}" FontSize="13" TextColor="#6C5CE7" FontAttributes="Bold" />
+                        </HorizontalStackLayout>
+
+                        <!-- Title -->
+                        <Label Text="{Binding Post.Title}" FontSize="20" FontAttributes="Bold" TextColor="White" />
+
+                        <!-- Content -->
+                        <Label Text="{Binding Post.Content}" FontSize="15" TextColor="#DDD" LineHeight="1.5" />
+
+                        <!-- Image -->
+                        <Frame IsVisible="{Binding Post.HasImage}" CornerRadius="10" Padding="0" IsClippedToBounds="True" BorderColor="Transparent">
+                            <Image Source="{Binding Post.ImageUrl}" Aspect="AspectFill" HeightRequest="250" />
+                        </Frame>
+
+                        <!-- Stats -->
+                        <Grid ColumnDefinitions="*,Auto,Auto" Margin="0,10,0,0">
+                            <Label Grid.Column="0" Text="{Binding Post.ReactionsCount, StringFormat='{0} تفاعل'}"
+                                   FontSize="13" TextColor="#888" />
+                            <Label Grid.Column="1" Text="{Binding Post.CommentsCount, StringFormat='{0} تعليق'}"
+                                   FontSize="13" TextColor="#888" Margin="15,0" />
+                            <Label Grid.Column="2" Text="{Binding Post.ViewCount, StringFormat='{0} مشاهدة'}"
+                                   FontSize="13" TextColor="#888" />
+                        </Grid>
+
+                        <!-- Reaction Buttons -->
+                        <BoxView HeightRequest="1" BackgroundColor="#333" Margin="0,10" />
+
+                        <HorizontalStackLayout Spacing="8" HorizontalOptions="Center">
+                            <Button Text="&#x1F44D; إعجاب" BackgroundColor="#333" TextColor="White"
+                                    CornerRadius="18" Padding="15,8" FontSize="13"
+                                    Command="{Binding ReactCommand}" CommandParameter="like" />
+                            <Button Text="&#x2764; أحببته" BackgroundColor="#333" TextColor="White"
+                                    CornerRadius="18" Padding="15,8" FontSize="13"
+                                    Command="{Binding ReactCommand}" CommandParameter="love" />
+                            <Button Text="&#x1F64F; مفيد" BackgroundColor="#333" TextColor="White"
+                                    CornerRadius="18" Padding="15,8" FontSize="13"
+                                    Command="{Binding ReactCommand}" CommandParameter="helpful" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Comments Section -->
+                <Frame Margin="0,10,0,0" CornerRadius="0" BackgroundColor="#1A1A1A" Padding="15" BorderColor="Transparent">
+                    <Label Text="التعليقات" FontSize="16" FontAttributes="Bold" TextColor="White" />
+                </Frame>
+
+                <!-- Comments List -->
+                <CollectionView ItemsSource="{Binding Comments}" Margin="0">
+                    <CollectionView.EmptyView>
+                        <VerticalStackLayout Padding="20" HorizontalOptions="Center">
+                            <Label Text="لا توجد تعليقات بعد" FontSize="14" TextColor="#666" />
+                            <Label Text="كن أول من يعلق!" FontSize="12" TextColor="#888" />
+                        </VerticalStackLayout>
+                    </CollectionView.EmptyView>
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame Margin="10,5" CornerRadius="10" BackgroundColor="#1E1E1E" Padding="12" BorderColor="Transparent">
+                                <VerticalStackLayout Spacing="8">
+                                    <Grid ColumnDefinitions="35,*,Auto">
+                                        <Frame Grid.Column="0" CornerRadius="17" Padding="0"
+                                               HeightRequest="35" WidthRequest="35" IsClippedToBounds="True" BorderColor="Transparent">
+                                            <Image Source="{Binding AuthorAvatar}" Aspect="AspectFill" />
+                                        </Frame>
+                                        <VerticalStackLayout Grid.Column="1" Margin="8,0,0,0">
+                                            <Label Text="{Binding AuthorName}" FontSize="13" FontAttributes="Bold" TextColor="White" />
+                                            <Label Text="{Binding TimeAgo}" FontSize="10" TextColor="#666" />
+                                        </VerticalStackLayout>
+                                    </Grid>
+
+                                    <Label Text="{Binding Content}" FontSize="14" TextColor="#CCC" Margin="43,0,0,0" />
+
+                                    <HorizontalStackLayout Spacing="15" Margin="43,5,0,0">
+                                        <Label Text="رد" FontSize="12" TextColor="#6C5CE7">
+                                            <Label.GestureRecognizers>
+                                                <TapGestureRecognizer CommandParameter="{Binding .}" />
+                                            </Label.GestureRecognizers>
+                                        </Label>
+                                        <Label Text="&#x1F44D;" FontSize="12" />
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Comment Input -->
+        <Frame Grid.Row="1" BackgroundColor="#1A1A1A" Padding="10" CornerRadius="0" BorderColor="Transparent">
+            <Grid ColumnDefinitions="*,Auto">
+                <Frame Grid.Column="0" CornerRadius="20" BackgroundColor="#2A2A2A" Padding="0" BorderColor="Transparent">
+                    <Entry Placeholder="اكتب تعليقاً..." PlaceholderColor="#666"
+                           Text="{Binding CommentText}" TextColor="White" BackgroundColor="Transparent"
+                           Margin="15,0" />
+                </Frame>
+                <Button Grid.Column="1" Text="&#x27A4;" BackgroundColor="#6C5CE7" TextColor="White"
+                        CornerRadius="20" WidthRequest="44" HeightRequest="44" Margin="10,0,0,0"
+                        Command="{Binding SendCommentCommand}" />
+            </Grid>
+        </Frame>
+    </Grid>
+</ContentPage>

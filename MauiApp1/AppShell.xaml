@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:local="clr-namespace:MauiApp1.Views"
+       x:Class="MauiApp1.AppShell"
+       Shell.FlyoutBehavior="Disabled">
+
+    <!-- Main TabBar with 5 Tabs -->
+    <TabBar Route="MainTabs">
+        <!-- Feed Tab (Home) -->
+        <Tab Title="الرئيسية" Route="feed">
+            <Tab.Icon>
+                <FontImageSource Glyph="&#x1F3E0;" Size="22" Color="White" />
+            </Tab.Icon>
+            <ShellContent ContentTemplate="{DataTemplate local:FeedPage}" />
+        </Tab>
+
+        <!-- Teachers Tab -->
+        <Tab Title="الأساتذة" Route="teachers">
+            <Tab.Icon>
+                <FontImageSource Glyph="&#x1F468;&#x200D;&#x1F3EB;" Size="20" Color="White" />
+            </Tab.Icon>
+            <ShellContent ContentTemplate="{DataTemplate local:TeachersPage}" />
+        </Tab>
+
+        <!-- Subjects Tab -->
+        <Tab Title="المواد" Route="subjects">
+            <Tab.Icon>
+                <FontImageSource Glyph="&#x1F4DA;" Size="20" Color="White" />
+            </Tab.Icon>
+            <ShellContent ContentTemplate="{DataTemplate local:SubjectsPage}" />
+        </Tab>
+
+        <!-- Resources Tab -->
+        <Tab Title="الموارد" Route="resources">
+            <Tab.Icon>
+                <FontImageSource Glyph="&#x1F4C1;" Size="20" Color="White" />
+            </Tab.Icon>
+            <ShellContent ContentTemplate="{DataTemplate local:ResourcesPage}" />
+        </Tab>
+
+        <!-- Profile Tab -->
+        <Tab Title="الملف" Route="profile">
+            <Tab.Icon>
+                <FontImageSource Glyph="&#x1F464;" Size="20" Color="White" />
+            </Tab.Icon>
+            <ShellContent ContentTemplate="{DataTemplate local:ProfilePage}" />
+        </Tab>
+    </TabBar>
+
+    <!-- Hidden Routes (Detail Pages) -->
+
+    <!-- Post Routes -->
+    <ShellContent Route="CreatePostPage" ContentTemplate="{DataTemplate local:CreatePostPage}" Shell.FlyoutItemIsVisible="False" />
+    <ShellContent Route="PostDetailsPage" ContentTemplate="{DataTemplate local:PostDetailsPage}" Shell.FlyoutItemIsVisible="False" />
+
+    <!-- Teacher Routes -->
+    <ShellContent Route="TeacherDetailsPage" ContentTemplate="{DataTemplate local:TeacherDetailsPage}" Shell.FlyoutItemIsVisible="False" />
+    <ShellContent Route="RateTeacherPage" ContentTemplate="{DataTemplate local:RateTeacherPage}" Shell.FlyoutItemIsVisible="False" />
+
+    <!-- Subject Routes -->
+    <ShellContent Route="SubjectDetailsPage" ContentTemplate="{DataTemplate local:SubjectDetailsPage}" Shell.FlyoutItemIsVisible="False" />
+
+    <!-- Resource Routes -->
+    <ShellContent Route="UploadResourcePage" ContentTemplate="{DataTemplate local:UploadResourcePage}" Shell.FlyoutItemIsVisible="False" />
+    <ShellContent Route="ResourceDetailsPage" ContentTemplate="{DataTemplate local:ResourceDetailsPage}" Shell.FlyoutItemIsVisible="False" />
+
+    <!-- Profile/User Routes -->
+    <ShellContent Route="NotificationsPage" ContentTemplate="{DataTemplate local:NotificationsPage}" Shell.FlyoutItemIsVisible="False" />
+    <ShellContent Route="EditProfilePage" ContentTemplate="{DataTemplate local:EditProfilePage}" Shell.FlyoutItemIsVisible="False" />
+    <ShellContent Route="UserProfilePage" ContentTemplate="{DataTemplate local:UserProfilePage}" Shell.FlyoutItemIsVisible="False" />
+    <ShellContent Route="SelectInstitutionPage" ContentTemplate="{DataTemplate local:SelectInstitutionPage}" Shell.FlyoutItemIsVisible="False" />
+    <ShellContent Route="BookmarksPage" ContentTemplate="{DataTemplate local:BookmarksPage}" Shell.FlyoutItemIsVisible="False" />
+
+    <!-- Search -->
+    <ShellContent Route="SearchPage" ContentTemplate="{DataTemplate local:SearchPage}" Shell.FlyoutItemIsVisible="False" />
+
+    <!-- Legacy Notes (keep for compatibility) -->
+    <ShellContent Route="NotesPage" ContentTemplate="{DataTemplate local:NotesPage}" Shell.FlyoutItemIsVisible="False" />
+    <ShellContent Route="AddNotePage" ContentTemplate="{DataTemplate local:AddNotePage}" Shell.FlyoutItemIsVisible="False" />
+    <ShellContent Route="EditNotePage" ContentTemplate="{DataTemplate local:EditNotePage}" Shell.FlyoutItemIsVisible="False" />
+    <ShellContent Route="NoteDetailsPage" ContentTemplate="{DataTemplate local:NoteDetailsPage}" Shell.FlyoutItemIsVisible="False" />
+</Shell>

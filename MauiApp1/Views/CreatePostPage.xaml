@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:MauiApp1.ViewModels"
+             x:Class="MauiApp1.Views.CreatePostPage"
+             Title="منشور جديد"
+             BackgroundColor="#0A0A0A">
+
+
+
+    <Grid RowDefinitions="Auto,*,Auto">
+        <!-- Header -->
+        <Grid Grid.Row="0" Padding="15,10" BackgroundColor="#1A1A1A" ColumnDefinitions="Auto,*,Auto">
+            <Button Grid.Column="0" Text="إلغاء" BackgroundColor="Transparent" TextColor="#888"
+                    Command="{Binding CancelCommand}" />
+            <Label Grid.Column="1" Text="منشور جديد" FontSize="18" FontAttributes="Bold"
+                   TextColor="White" HorizontalOptions="Center" VerticalOptions="Center" />
+            <Button Grid.Column="2" Text="نشر" BackgroundColor="#6C5CE7" TextColor="White"
+                    CornerRadius="15" Padding="15,8" Command="{Binding PublishCommand}" />
+        </Grid>
+
+        <!-- Content -->
+        <ScrollView Grid.Row="1" Padding="15">
+            <VerticalStackLayout Spacing="15">
+                <!-- Post Type -->
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="نوع المنشور" FontSize="14" TextColor="#888" />
+                    <Frame CornerRadius="10" BackgroundColor="#1E1E1E" Padding="0" BorderColor="Transparent">
+                        <Picker Title="اختر نوع المنشور" SelectedItem="{Binding SelectedPostType}"
+                                TextColor="White" TitleColor="#666" BackgroundColor="Transparent">
+                            <Picker.ItemsSource>
+                                <x:Array Type="{x:Type x:String}">
+                                    <x:String>تجربة</x:String>
+                                    <x:String>سؤال</x:String>
+                                    <x:String>نقاش</x:String>
+                                    <x:String>نصيحة</x:String>
+                                    <x:String>تقييم</x:String>
+                                </x:Array>
+                            </Picker.ItemsSource>
+                        </Picker>
+                    </Frame>
+                </VerticalStackLayout>
+
+                <!-- Category -->
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="التصنيف" FontSize="14" TextColor="#888" />
+                    <Frame CornerRadius="10" BackgroundColor="#1E1E1E" Padding="0" BorderColor="Transparent">
+                        <Picker Title="اختر التصنيف" SelectedItem="{Binding SelectedCategory}"
+                                TextColor="White" TitleColor="#666" BackgroundColor="Transparent">
+                            <Picker.ItemsSource>
+                                <x:Array Type="{x:Type x:String}">
+                                    <x:String>عام</x:String>
+                                    <x:String>الأساتذة</x:String>
+                                    <x:String>المواد</x:String>
+                                    <x:String>الامتحانات</x:String>
+                                    <x:String>الحياة الجامعية</x:String>
+                                </x:Array>
+                            </Picker.ItemsSource>
+                        </Picker>
+                    </Frame>
+                </VerticalStackLayout>
+
+                <!-- Title -->
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="العنوان" FontSize="14" TextColor="#888" />
+                    <Frame CornerRadius="10" BackgroundColor="#1E1E1E" Padding="5" BorderColor="Transparent">
+                        <Entry Placeholder="أدخل عنوان المنشور" PlaceholderColor="#666"
+                               Text="{Binding PostTitle}" TextColor="White" BackgroundColor="Transparent" />
+                    </Frame>
+                </VerticalStackLayout>
+
+                <!-- Content -->
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="المحتوى" FontSize="14" TextColor="#888" />
+                    <Frame CornerRadius="10" BackgroundColor="#1E1E1E" Padding="10" BorderColor="Transparent">
+                        <Editor Placeholder="اكتب محتوى منشورك هنا..." PlaceholderColor="#666"
+                                Text="{Binding PostContent}" TextColor="White" BackgroundColor="Transparent"
+                                HeightRequest="200" AutoSize="TextChanges" />
+                    </Frame>
+                </VerticalStackLayout>
+
+                <!-- Anonymous Option -->
+                <Grid ColumnDefinitions="*,Auto" Padding="5,10">
+                    <VerticalStackLayout Grid.Column="0">
+                        <Label Text="نشر كمجهول" FontSize="14" TextColor="White" />
+                        <Label Text="لن يظهر اسمك في المنشور" FontSize="12" TextColor="#666" />
+                    </VerticalStackLayout>
+                    <Switch Grid.Column="1" IsToggled="{Binding IsAnonymous}"
+                            OnColor="#6C5CE7" ThumbColor="White" />
+                </Grid>
+
+                <!-- Image Preview -->
+                <Frame IsVisible="{Binding HasImage}" CornerRadius="10" Padding="0" IsClippedToBounds="True" BorderColor="Transparent">
+                    <Grid>
+                        <Image Source="{Binding ImagePath}" Aspect="AspectFill" HeightRequest="200" />
+                        <Button Text="×" BackgroundColor="#CC000000" TextColor="White"
+                                CornerRadius="15" WidthRequest="30" HeightRequest="30"
+                                HorizontalOptions="End" VerticalOptions="Start" Margin="10"
+                                Command="{Binding RemoveImageCommand}" />
+                    </Grid>
+                </Frame>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Bottom Actions -->
+        <Frame Grid.Row="2" BackgroundColor="#1A1A1A" Padding="15,10" CornerRadius="0" BorderColor="Transparent">
+            <HorizontalStackLayout Spacing="20">
+                <Button Text="&#x1F4F7;" BackgroundColor="Transparent" FontSize="24"
+                        Command="{Binding AddImageCommand}" />
+                <Button Text="&#x1F4CE;" BackgroundColor="Transparent" FontSize="24"
+                        Command="{Binding AttachFileCommand}" />
+            </HorizontalStackLayout>
+        </Frame>
+
+        <!-- Loading -->
+        <ActivityIndicator Grid.RowSpan="3" IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"
+                           Color="#6C5CE7" VerticalOptions="Center" HorizontalOptions="Center" />
+    </Grid>
+</ContentPage>

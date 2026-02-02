@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:helpers="clr-namespace:MauiApp1.Helpers"
+             x:Class="MauiApp1.Views.LanguageSelectionPage"
+             Title="{helpers:Translate Key=Language}"
+             BackgroundColor="#0A0A0A">
+
+    <Grid RowDefinitions="Auto,*" Padding="20">
+        <!-- Header -->
+        <VerticalStackLayout Grid.Row="0" Spacing="10" Margin="0,20,0,30">
+            <Label Text="🌐" FontSize="48" HorizontalOptions="Center" />
+            <Label Text="{helpers:Translate Key=Language}"
+                   FontSize="24" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" />
+        </VerticalStackLayout>
+
+        <!-- Language Options -->
+        <VerticalStackLayout Grid.Row="1" Spacing="15">
+            <!-- Arabic -->
+            <Frame x:Name="ArabicFrame" Padding="20" CornerRadius="12" BackgroundColor="#1E1E1E" BorderColor="Transparent">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnArabicTapped" />
+                </Frame.GestureRecognizers>
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                    <Label Grid.Column="0" Text="🇲🇷" FontSize="32" VerticalOptions="Center" />
+                    <VerticalStackLayout Grid.Column="1" Margin="15,0" VerticalOptions="Center">
+                        <Label Text="العربية" FontSize="18" FontAttributes="Bold" TextColor="White" />
+                        <Label Text="Arabic" FontSize="14" TextColor="#888" />
+                    </VerticalStackLayout>
+                    <Label x:Name="ArabicCheck" Grid.Column="2" Text="✓" FontSize="24" TextColor="#6C5CE7"
+                           VerticalOptions="Center" IsVisible="False" />
+                </Grid>
+            </Frame>
+
+            <!-- French -->
+            <Frame x:Name="FrenchFrame" Padding="20" CornerRadius="12" BackgroundColor="#1E1E1E" BorderColor="Transparent">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnFrenchTapped" />
+                </Frame.GestureRecognizers>
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                    <Label Grid.Column="0" Text="🇫🇷" FontSize="32" VerticalOptions="Center" />
+                    <VerticalStackLayout Grid.Column="1" Margin="15,0" VerticalOptions="Center">
+                        <Label Text="Français" FontSize="18" FontAttributes="Bold" TextColor="White" />
+                        <Label Text="French" FontSize="14" TextColor="#888" />
+                    </VerticalStackLayout>
+                    <Label x:Name="FrenchCheck" Grid.Column="2" Text="✓" FontSize="24" TextColor="#6C5CE7"
+                           VerticalOptions="Center" IsVisible="False" />
+                </Grid>
+            </Frame>
+
+            <!-- English -->
+            <Frame x:Name="EnglishFrame" Padding="20" CornerRadius="12" BackgroundColor="#1E1E1E" BorderColor="Transparent">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnEnglishTapped" />
+                </Frame.GestureRecognizers>
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                    <Label Grid.Column="0" Text="🇬🇧" FontSize="32" VerticalOptions="Center" />
+                    <VerticalStackLayout Grid.Column="1" Margin="15,0" VerticalOptions="Center">
+                        <Label Text="English" FontSize="18" FontAttributes="Bold" TextColor="White" />
+                        <Label Text="English" FontSize="14" TextColor="#888" />
+                    </VerticalStackLayout>
+                    <Label x:Name="EnglishCheck" Grid.Column="2" Text="✓" FontSize="24" TextColor="#6C5CE7"
+                           VerticalOptions="Center" IsVisible="False" />
+                </Grid>
+            </Frame>
+
+            <!-- Info Note -->
+            <Label Text="تغيير اللغة سيؤثر على جميع نصوص التطبيق"
+                   FontSize="12" TextColor="#666" HorizontalOptions="Center" Margin="0,20,0,0" />
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

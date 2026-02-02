@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:MauiApp1.ViewModels"
+             x:Class="MauiApp1.Views.SelectInstitutionPage"
+             Title="اختيار الجامعة"
+             BackgroundColor="#0A0A0A">
+
+
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto">
+        <!-- Header -->
+        <VerticalStackLayout Grid.Row="0" Padding="20,30,20,10" Spacing="10">
+            <Label Text="🎓" FontSize="48" HorizontalOptions="Center" />
+            <Label Text="اختر جامعتك" FontSize="24" FontAttributes="Bold"
+                   TextColor="White" HorizontalOptions="Center" />
+            <Label Text="اختر جامعتك لتتمكن من التواصل مع زملائك والوصول للموارد المناسبة"
+                   FontSize="14" TextColor="#888" HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
+
+        <!-- Search -->
+        <Frame Grid.Row="1" Margin="15,10" CornerRadius="12" Padding="5"
+               BackgroundColor="#1A1A1A" BorderColor="Transparent">
+            <Grid ColumnDefinitions="Auto,*">
+                <Label Grid.Column="0" Text="🔍" FontSize="18" TextColor="#888"
+                       VerticalOptions="Center" Margin="10,0" />
+                <Entry Grid.Column="1" Text="{Binding SearchText}"
+                       Placeholder="ابحث عن جامعتك..." PlaceholderColor="#666"
+                       TextColor="White" FontSize="15" />
+            </Grid>
+        </Frame>
+
+        <!-- Institutions List -->
+        <CollectionView Grid.Row="2" ItemsSource="{Binding FilteredInstitutions}" Margin="15,0">
+            <CollectionView.EmptyView>
+                <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center"
+                                     Spacing="10" Padding="20">
+                    <Label Text="🔍" FontSize="48" HorizontalOptions="Center" />
+                    <Label Text="لم يتم العثور على نتائج" FontSize="16" TextColor="#888"
+                           HorizontalOptions="Center" />
+                    <Label Text="جرب البحث بكلمات مختلفة" FontSize="13" TextColor="#666"
+                           HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="0,5" CornerRadius="12" Padding="15"
+                           BackgroundColor="{Binding BackgroundColor}" BorderColor="Transparent">
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:SelectInstitutionViewModel}}, Path=SelectInstitutionCommand}"
+                                CommandParameter="{Binding .}" />
+                        </Frame.GestureRecognizers>
+
+                        <Grid ColumnDefinitions="50,*,Auto">
+                            <!-- Icon -->
+                            <Frame Grid.Column="0" CornerRadius="25" Padding="0"
+                                   HeightRequest="50" WidthRequest="50"
+                                   BackgroundColor="#333" BorderColor="Transparent">
+                                <Label Text="{Binding TypeIcon}" FontSize="24"
+                                       HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Frame>
+
+                            <!-- Info -->
+                            <VerticalStackLayout Grid.Column="1" Margin="12,0,0,0"
+                                                 VerticalOptions="Center" Spacing="3">
+                                <Label Text="{Binding Name}" FontSize="14" FontAttributes="Bold"
+                                       TextColor="White" LineBreakMode="TailTruncation" />
+                                <HorizontalStackLayout Spacing="10">
+                                    <Label Text="{Binding City, StringFormat='📍 {0}'}" FontSize="12"
+                                           TextColor="#888" />
+                                    <Label Text="{Binding StudentCount, StringFormat='👥 {0:N0}'}"
+                                           FontSize="12" TextColor="#888" />
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+
+                            <!-- Selection Indicator -->
+                            <Frame Grid.Column="2" CornerRadius="12" Padding="0"
+                                   HeightRequest="24" WidthRequest="24" VerticalOptions="Center"
+                                   BackgroundColor="{Binding SelectionColor}"
+                                   BorderColor="#6C5CE7">
+                                <Label Text="✓" FontSize="14" TextColor="White"
+                                       HorizontalOptions="Center" VerticalOptions="Center"
+                                       IsVisible="{Binding IsSelected}" />
+                            </Frame>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Bottom Buttons -->
+        <Grid Grid.Row="3" Padding="15,10,15,20" ColumnDefinitions="*,*" ColumnSpacing="10">
+            <Button Grid.Column="0" Text="تخطي" BackgroundColor="#333" TextColor="#888"
+                    CornerRadius="12" HeightRequest="50" FontSize="16"
+                    Command="{Binding SkipCommand}" />
+            <Button Grid.Column="1" Text="متابعة" BackgroundColor="#6C5CE7" TextColor="White"
+                    CornerRadius="12" HeightRequest="50" FontSize="16" FontAttributes="Bold"
+                    Command="{Binding ContinueCommand}" IsEnabled="{Binding CanContinue}" />
+        </Grid>
+
+        <!-- Loading Overlay -->
+        <Grid Grid.RowSpan="4" BackgroundColor="#80000000" IsVisible="{Binding IsSaving}">
+            <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="15">
+                <ActivityIndicator IsRunning="True" Color="#6C5CE7" />
+                <Label Text="جاري الحفظ..." TextColor="White" FontSize="16" />
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- Initial Loading -->
+        <ActivityIndicator Grid.Row="2" IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"
+                           Color="#6C5CE7" VerticalOptions="Center" HorizontalOptions="Center" />
+    </Grid>
+</ContentPage>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:MauiApp1.ViewModels"
+             x:Class="MauiApp1.Views.TeachersPage"
+             Title="الأساتذة"
+             BackgroundColor="#0A0A0A">
+
+
+
+    <Grid RowDefinitions="Auto,Auto,*">
+        <!-- Header -->
+        <Grid Grid.Row="0" Padding="15,10" BackgroundColor="#1A1A1A">
+            <Label Text="الأساتذة" FontSize="22" FontAttributes="Bold" TextColor="White" VerticalOptions="Center" />
+        </Grid>
+
+        <!-- Search Bar -->
+        <Frame Grid.Row="1" Margin="10,10" CornerRadius="25" BackgroundColor="#1E1E1E" Padding="0" BorderColor="Transparent">
+            <Grid ColumnDefinitions="Auto,*">
+                <Label Grid.Column="0" Text="&#x1F50D;" FontSize="18" Margin="15,0,5,0" VerticalOptions="Center" />
+                <Entry Grid.Column="1" Placeholder="ابحث عن أستاذ..." PlaceholderColor="#666"
+                       Text="{Binding SearchQuery}" TextColor="White" BackgroundColor="Transparent"
+                       ReturnCommand="{Binding SearchCommand}" />
+            </Grid>
+        </Frame>
+
+        <!-- Teachers List -->
+        <RefreshView Grid.Row="2" IsRefreshing="{Binding IsRefreshing}" Command="{Binding RefreshCommand}">
+            <CollectionView ItemsSource="{Binding Teachers}"
+                            RemainingItemsThreshold="5"
+                            RemainingItemsThresholdReachedCommand="{Binding LoadMoreCommand}">
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="10" Padding="20">
+                        <Label Text="&#x1F468;&#x200D;&#x1F3EB;" FontSize="48" HorizontalOptions="Center" />
+                        <Label Text="لا يوجد أساتذة" FontSize="18" TextColor="#888" HorizontalOptions="Center" />
+                        <Label Text="أضف أستاذاً لتبدأ التقييم" FontSize="14" TextColor="#666" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="10,5" CornerRadius="12" BackgroundColor="#1E1E1E" Padding="15" BorderColor="Transparent">
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:TeachersViewModel}}, Path=OpenTeacherCommand}"
+                                                      CommandParameter="{Binding .}" />
+                            </Frame.GestureRecognizers>
+
+                            <Grid ColumnDefinitions="60,*,Auto">
+                                <!-- Avatar -->
+                                <Frame Grid.Column="0" CornerRadius="30" Padding="0"
+                                       HeightRequest="60" WidthRequest="60" IsClippedToBounds="True" BorderColor="Transparent">
+                                    <Image Source="{Binding AvatarDisplay}" Aspect="AspectFill" />
+                                </Frame>
+
+                                <!-- Info -->
+                                <VerticalStackLayout Grid.Column="1" Margin="12,0,0,0" VerticalOptions="Center" Spacing="3">
+                                    <HorizontalStackLayout Spacing="5">
+                                        <Label Text="{Binding FullName}" FontSize="16" FontAttributes="Bold" TextColor="White" />
+                                        <Label Text="&#x2714;" TextColor="#31A24C" IsVisible="{Binding IsVerified}" FontSize="14" />
+                                    </HorizontalStackLayout>
+
+                                    <Label Text="{Binding Department}" FontSize="13" TextColor="#888" />
+
+                                    <Label Text="{Binding SubjectsDisplay}" FontSize="12" TextColor="#666"
+                                           LineBreakMode="TailTruncation" MaxLines="1" />
+                                </VerticalStackLayout>
+
+                                <!-- Rating -->
+                                <VerticalStackLayout Grid.Column="2" VerticalOptions="Center" HorizontalOptions="End">
+                                    <HorizontalStackLayout Spacing="3">
+                                        <Label Text="&#x2B50;" FontSize="16" />
+                                        <Label Text="{Binding AverageRating, StringFormat='{0:F1}'}"
+                                               FontSize="16" FontAttributes="Bold" TextColor="#F7B928" />
+                                    </HorizontalStackLayout>
+                                    <Label Text="{Binding TotalRatings, StringFormat='{0} تقييم'}"
+                                           FontSize="11" TextColor="#666" HorizontalOptions="End" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+        <!-- FAB: Add Teacher -->
+        <Button Grid.Row="2" Text="+" FontSize="28" FontAttributes="Bold"
+                BackgroundColor="#6C5CE7" TextColor="White"
+                CornerRadius="30" WidthRequest="60" HeightRequest="60"
+                HorizontalOptions="End" VerticalOptions="End"
+                Margin="0,0,20,20"
+                Command="{Binding AddTeacherCommand}" />
+
+        <!-- Loading -->
+        <ActivityIndicator Grid.Row="2" IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"
+                           Color="#6C5CE7" VerticalOptions="Center" HorizontalOptions="Center" />
+    </Grid>
+</ContentPage>
